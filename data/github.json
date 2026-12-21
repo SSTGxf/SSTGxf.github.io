@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-21T10:50:30.990Z",
+  "repos": [
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2026-12-20T15:04:45Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "SSTGxf",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-09T06:29:07Z",
+      "pushed_at": "2026-12-20T10:36:04Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Zero",
+      "description": "Zen Execution and Runtime Optimization ",
+      "html_url": "https://github.com/SSTGxf/Zero",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-16T23:35:59Z",
+      "pushed_at": "2026-12-18T23:56:00Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Catalyst",
+      "description": "Autonomous Software Optimization Engine ",
+      "html_url": "https://github.com/SSTGxf/Catalyst",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-13T19:01:24Z",
+      "pushed_at": "2026-12-16T16:01:13Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "GTX-570-Driver",
+      "description": "This is a whole new Driver for the Nvidia GTX570, Built from scratch, ",
+      "html_url": "https://github.com/SSTGxf/GTX-570-Driver",
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-12T08:13:35Z",
+      "pushed_at": "2026-12-16T11:40:58Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "SplitFrame-",
+      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
+      "html_url": "https://github.com/SSTGxf/SplitFrame-",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-17T12:04:35Z",
+      "pushed_at": "2026-12-15T04:45:09Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "BioCompute-RDNA",
+      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
+      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-13T10:10:11Z",
+      "pushed_at": "2026-12-13T16:34:59Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "IOSTaskMan",
+      "description": "A Task Manager for IOS 26+ ",
+      "html_url": "https://github.com/SSTGxf/IOSTaskMan",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:31Z",
+      "pushed_at": "2026-12-13T15:43:18Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Architect",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Architect",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-13T15:16:17Z",
+      "pushed_at": "2026-12-13T15:16:17Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "BioLLM",
+      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
+      "html_url": "https://github.com/SSTGxf/BioLLM",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-10T20:43:28Z",
+      "pushed_at": "2026-12-12T08:47:14Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "ScarlettCompat",
+      "description": "a quick possible tester before recomp for giggles ",
+      "html_url": "https://github.com/SSTGxf/ScarlettCompat",
+      "language": "C++",
+      "stargazers_count": 11,
+      "forks_count": 2,
+      "updated_at": "2026-12-07T17:38:27Z",
+      "pushed_at": "2026-12-12T08:46:40Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Pinyon-NFG",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Pinyon-NFG",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-12T03:33:51Z",
+      "pushed_at": "2026-12-12T04:09:18Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Pinyon-FH1Reimagined-DX11-Backend",
+      "description": "This is a dx11 backend to optimize the living hell out of Pinyon shift and Fh1 Reimagined recomps. built off a gtx 570 so this is gonna be optimized to its fullest capacity,",
+      "html_url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend",
+      "language": "C++",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:20Z",
+      "pushed_at": "2026-12-11T12:32:12Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "DX11-Shift-Engine",
+      "description": "Clean-room native Vulkan engine for Forza Horizon 1 (with added DX11 support)",
+      "html_url": "https://github.com/SSTGxf/DX11-Shift-Engine",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-08T20:08:41Z",
+      "pushed_at": "2026-12-11T12:27:10Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "SplatLauncher",
+      "description": "A Launcher For Splatoon 2/3. Must Obtain Your Own Files.",
+      "html_url": "https://github.com/SSTGxf/SplatLauncher",
+      "language": "Python",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:14Z",
+      "pushed_at": "2026-11-21T22:36:38Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "AMD-Overhaul-Azimuth-",
+      "description": "Hello there. i am SSTG, i have a passion for games and tech and i noticed AMD was a bit out of touch for azimuth since ver 9.7 and i just havent got to making a github for this. well ENJOY !!!",
+      "html_url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-",
+      "language": null,
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "updated_at": "2026-12-10T10:12:51Z",
+      "pushed_at": "2026-11-01T20:33:42Z",
+      "default_branch": "main",
+      "visibility": "public"
+    }
+  ],
+  "activity": [
+    {
+      "repo": "SSTGxf",
+      "sha": "a79eece",
+      "url": "https://github.com/SSTGxf/SSTGxf/commit/a79eece89065d2c9acd4867898927adc03f32705",
+      "date": "2026-12-20T10:36:04Z",
+      "message": "docs: feature SplitFrame Studio in graphics projects"
+    },
+    {
+      "repo": "Zero",
+      "sha": "8ec3d0b",
+      "url": "https://github.com/SSTGxf/Zero/commit/8ec3d0bbb50ccd9ce21d71937eeaf1384b91efe5",
+      "date": "2026-12-17T13:09:26Z",
+      "message": "Add GTX 570 DirectCompute tests, grouped traversal and alternating shader comparisons"
+    },
+    {
+      "repo": "Catalyst",
+      "sha": "24ac2d5",
+      "url": "https://github.com/SSTGxf/Catalyst/commit/24ac2d51818467ee3ee6a44b76431518f27487ac",
+      "date": "2026-12-16T16:01:13Z",
+      "message": "Merge Catalyst autonomous engineering development update"
+    },
+    {
+      "repo": "GTX-570-Driver",
+      "sha": "8d8347d",
+      "url": "https://github.com/SSTGxf/GTX-570-Driver/commit/8d8347d46eeaa7f94ffdde743524f994675d1d58",
+      "date": "2026-12-16T11:40:57Z",
+      "message": "Exercise clock ceiling after final division and test 0.5.9 package metadata"
+    },
+    {
+      "repo": "SplitFrame-",
+      "sha": "9f35c38",
+      "url": "https://github.com/SSTGxf/SplitFrame-/commit/9f35c38d6aa8e47c041a2a97c080557f60ab9b9c",
+      "date": "2026-12-15T04:45:07Z",
+      "message": "Avoid redundant native retirement flushes; validate fence separation and verified FPS reset"
+    },
+    {
+      "repo": "IOSTaskMan",
+      "sha": "4866c5d",
+      "url": "https://github.com/SSTGxf/IOSTaskMan/commit/4866c5d1aebd8405178324d595dece6d0ac25132",
+      "date": "2026-12-13T15:43:18Z",
+      "message": "Link Windows hardware test instructions from README"
+    },
+    {
+      "repo": "BioCompute-RDNA",
+      "sha": "35a8d29",
+      "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/35a8d29293aef12b64d350806f72af17522e351d",
+      "date": "2026-12-13T14:45:30Z",
+      "message": "v0.9.6 acceptance: stock-only matched V2.2 control, throughput gate and release-candidate documentation"
+    },
+    {
+      "repo": "BioLLM",
+      "sha": "78f84bf",
+      "url": "https://github.com/SSTGxf/BioLLM/commit/78f84bfadc3af9e26947d7e6e7a818b20a037d73",
+      "date": "2026-12-12T08:47:13Z",
+      "message": "Publish v0.2.3 scientific integrity entrypoint and documentation"
+    }
+  ]
+}

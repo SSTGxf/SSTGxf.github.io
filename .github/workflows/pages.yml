@@ -1,0 +1,62 @@
+name: Refresh and deploy portfolio
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4,16 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate committed fallback
+        run: python3 -m unittest discover -s scripts -p "test_snapshot.py"
+      - name: Refresh public repository snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! python3 scripts/refresh_snapshot.py; then
+            echo "::warning::GitHub refresh unavailable; keeping last good public snapshot"
+            python3 scripts/refresh_snapshot.py --render-only
+          fi
+          python3 scripts/refresh_snapshot.py --check
+      - name: Store refreshed snapshot
+        run: |
+          git add data/github.json index.html
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: refresh public portfolio snapshot"
+            git push origin HEAD:main
+          fi
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/github.json _site/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
