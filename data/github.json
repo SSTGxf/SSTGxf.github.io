@@ -1,7 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T11:37:05Z",
+  "generated_at": "2026-12-23T21:23:12Z",
   "repos": [
+    {
+      "name": "SplitFrame-",
+      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
+      "html_url": "https://github.com/SSTGxf/SplitFrame-",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-17T12:04:35Z",
+      "pushed_at": "2026-12-23T15:45:52Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
     {
       "name": "SSTGxf.github.io",
       "description": null,
@@ -10,7 +22,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-22T21:33:20Z",
+      "pushed_at": "2026-12-23T11:37:07Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -59,18 +71,6 @@
       "forks_count": 0,
       "updated_at": "2026-12-12T08:13:35Z",
       "pushed_at": "2026-12-16T11:40:58Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "SplitFrame-",
-      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
-      "html_url": "https://github.com/SSTGxf/SplitFrame-",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-17T12:04:35Z",
-      "pushed_at": "2026-12-15T04:45:09Z",
       "default_branch": "main",
       "visibility": "public"
     },
