@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T11:04:40Z",
+  "generated_at": "2026-12-26T17:31:32Z",
   "repos": [
     {
       "name": "vodka-legacy-i7-4790-",
@@ -10,7 +10,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-25T22:43:01Z",
-      "pushed_at": "2026-12-26T00:24:41Z",
+      "pushed_at": "2026-12-26T17:31:18Z",
       "default_branch": "vodka-patch",
       "visibility": "public"
     },
@@ -22,55 +22,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-25T21:22:37Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "GTX-570-Driver",
-      "description": "This is a whole new Driver for the Nvidia GTX570, Built from scratch, ",
-      "html_url": "https://github.com/SSTGxf/GTX-570-Driver",
-      "language": "C",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-12T08:13:35Z",
-      "pushed_at": "2026-12-25T00:49:35Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "Catalyst",
-      "description": "Autonomous Software Optimization Engine ",
-      "html_url": "https://github.com/SSTGxf/Catalyst",
-      "language": "Python",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-12-13T19:01:24Z",
-      "pushed_at": "2026-12-24T00:52:04Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "SplitFrame-",
-      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
-      "html_url": "https://github.com/SSTGxf/SplitFrame-",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-17T12:04:35Z",
-      "pushed_at": "2026-12-23T15:45:52Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "SSTGxf",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-09T06:29:07Z",
-      "pushed_at": "2026-12-20T10:36:04Z",
+      "pushed_at": "2026-12-26T17:31:16Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -82,7 +34,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-16T23:35:59Z",
-      "pushed_at": "2026-12-18T23:56:00Z",
+      "pushed_at": "2026-12-26T17:31:14Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -94,19 +46,31 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-13T10:10:11Z",
-      "pushed_at": "2026-12-13T16:34:59Z",
+      "pushed_at": "2026-12-26T17:31:13Z",
       "default_branch": "main",
       "visibility": "public"
     },
     {
-      "name": "IOSTaskMan",
-      "description": "A Task Manager for IOS 26+ ",
-      "html_url": "https://github.com/SSTGxf/IOSTaskMan",
+      "name": "SplitFrame-",
+      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
+      "html_url": "https://github.com/SSTGxf/SplitFrame-",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-17T12:04:35Z",
+      "pushed_at": "2026-12-26T17:31:09Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Catalyst",
+      "description": "Autonomous Software Optimization Engine ",
+      "html_url": "https://github.com/SSTGxf/Catalyst",
       "language": "Python",
       "stargazers_count": 1,
       "forks_count": 0,
-      "updated_at": "2026-12-07T17:38:31Z",
-      "pushed_at": "2026-12-13T15:43:18Z",
+      "updated_at": "2026-12-13T19:01:24Z",
+      "pushed_at": "2026-12-26T17:31:07Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -118,31 +82,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-13T15:16:17Z",
-      "pushed_at": "2026-12-13T15:16:17Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "BioLLM",
-      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
-      "html_url": "https://github.com/SSTGxf/BioLLM",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-10T20:43:28Z",
-      "pushed_at": "2026-12-12T08:47:14Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "ScarlettCompat",
-      "description": "a quick possible tester before recomp for giggles ",
-      "html_url": "https://github.com/SSTGxf/ScarlettCompat",
-      "language": "C++",
-      "stargazers_count": 11,
-      "forks_count": 2,
-      "updated_at": "2026-12-07T17:38:27Z",
-      "pushed_at": "2026-12-12T08:46:40Z",
+      "pushed_at": "2026-12-26T17:31:05Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -154,19 +94,43 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-12T03:33:51Z",
-      "pushed_at": "2026-12-12T04:09:18Z",
+      "pushed_at": "2026-12-26T17:31:02Z",
       "default_branch": "main",
       "visibility": "public"
     },
     {
-      "name": "Pinyon-FH1Reimagined-DX11-Backend",
-      "description": "This is a dx11 backend to optimize the living hell out of Pinyon shift and Fh1 Reimagined recomps. built off a gtx 570 so this is gonna be optimized to its fullest capacity,",
-      "html_url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend",
-      "language": "C++",
-      "stargazers_count": 2,
+      "name": "BioLLM",
+      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
+      "html_url": "https://github.com/SSTGxf/BioLLM",
+      "language": "Python",
+      "stargazers_count": 0,
       "forks_count": 0,
-      "updated_at": "2026-12-07T17:38:20Z",
-      "pushed_at": "2026-12-11T12:32:12Z",
+      "updated_at": "2026-12-10T20:43:28Z",
+      "pushed_at": "2026-12-26T17:31:01Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "GTX-570-Driver",
+      "description": "This is a whole new Driver for the Nvidia GTX570, Built from scratch, ",
+      "html_url": "https://github.com/SSTGxf/GTX-570-Driver",
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-12T08:13:35Z",
+      "pushed_at": "2026-12-26T17:30:59Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "SSTGxf",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-09T06:29:07Z",
+      "pushed_at": "2026-12-26T17:30:58Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -178,7 +142,43 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-08T20:08:41Z",
-      "pushed_at": "2026-12-11T12:27:10Z",
+      "pushed_at": "2026-12-26T17:30:56Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "ScarlettCompat",
+      "description": "a quick possible tester before recomp for giggles ",
+      "html_url": "https://github.com/SSTGxf/ScarlettCompat",
+      "language": "C++",
+      "stargazers_count": 11,
+      "forks_count": 2,
+      "updated_at": "2026-12-07T17:38:27Z",
+      "pushed_at": "2026-12-26T17:30:55Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "IOSTaskMan",
+      "description": "A Task Manager for IOS 26+ ",
+      "html_url": "https://github.com/SSTGxf/IOSTaskMan",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:31Z",
+      "pushed_at": "2026-12-26T17:30:53Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Pinyon-FH1Reimagined-DX11-Backend",
+      "description": "This is a dx11 backend to optimize the living hell out of Pinyon shift and Fh1 Reimagined recomps. built off a gtx 570 so this is gonna be optimized to its fullest capacity,",
+      "html_url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend",
+      "language": "C++",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:20Z",
+      "pushed_at": "2026-12-26T17:30:51Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -190,7 +190,7 @@
       "stargazers_count": 2,
       "forks_count": 0,
       "updated_at": "2026-12-07T17:38:14Z",
-      "pushed_at": "2026-11-21T22:36:38Z",
+      "pushed_at": "2026-12-26T17:30:49Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -202,7 +202,19 @@
       "stargazers_count": 2,
       "forks_count": 0,
       "updated_at": "2026-12-26T09:53:33Z",
-      "pushed_at": "2026-11-01T20:33:42Z",
+      "pushed_at": "2026-12-26T17:30:47Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Trinity-Network",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Trinity-Network",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-26T17:20:29Z",
+      "pushed_at": "2026-12-26T17:20:55Z",
       "default_branch": "main",
       "visibility": "public"
     }
@@ -210,59 +222,59 @@
   "activity": [
     {
       "repo": "vodka-legacy-i7-4790-",
-      "sha": "c8f5aa4",
-      "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/c8f5aa419657843f1291d51ebcab512dac1d9959",
-      "date": "2026-12-25T11:58:41Z",
-      "message": "docs: announce Vodka Legacy v0.9.2-a and matching launcher"
-    },
-    {
-      "repo": "SSTGxf",
-      "sha": "a79eece",
-      "url": "https://github.com/SSTGxf/SSTGxf/commit/a79eece89065d2c9acd4867898927adc03f32705",
-      "date": "2026-12-20T10:36:04Z",
-      "message": "docs: feature SplitFrame Studio in graphics projects"
+      "sha": "02c13aa",
+      "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/02c13aa44ec7a36e657653de0c3ae109f0d18e25",
+      "date": "2026-12-26T17:31:18Z",
+      "message": "docs: add centered project badges to README"
     },
     {
       "repo": "Zero",
-      "sha": "8ec3d0b",
-      "url": "https://github.com/SSTGxf/Zero/commit/8ec3d0bbb50ccd9ce21d71937eeaf1384b91efe5",
-      "date": "2026-12-17T13:09:26Z",
-      "message": "Add GTX 570 DirectCompute tests, grouped traversal and alternating shader comparisons"
-    },
-    {
-      "repo": "Catalyst",
-      "sha": "24ac2d5",
-      "url": "https://github.com/SSTGxf/Catalyst/commit/24ac2d51818467ee3ee6a44b76431518f27487ac",
-      "date": "2026-12-16T16:01:13Z",
-      "message": "Merge Catalyst autonomous engineering development update"
-    },
-    {
-      "repo": "GTX-570-Driver",
-      "sha": "8d8347d",
-      "url": "https://github.com/SSTGxf/GTX-570-Driver/commit/8d8347d46eeaa7f94ffdde743524f994675d1d58",
-      "date": "2026-12-16T11:40:57Z",
-      "message": "Exercise clock ceiling after final division and test 0.5.9 package metadata"
+      "sha": "179d091",
+      "url": "https://github.com/SSTGxf/Zero/commit/179d091cda41401d66ff61f78937848a7e50acd0",
+      "date": "2026-12-26T17:31:14Z",
+      "message": "docs: add centered project badges to README"
     },
     {
       "repo": "SplitFrame-",
-      "sha": "9f35c38",
-      "url": "https://github.com/SSTGxf/SplitFrame-/commit/9f35c38d6aa8e47c041a2a97c080557f60ab9b9c",
-      "date": "2026-12-15T04:45:07Z",
-      "message": "Avoid redundant native retirement flushes; validate fence separation and verified FPS reset"
+      "sha": "35a08fa",
+      "url": "https://github.com/SSTGxf/SplitFrame-/commit/35a08fa9fc597f62e67ec3dbf52c60fe3d96b224",
+      "date": "2026-12-26T17:31:09Z",
+      "message": "docs: add centered project badges to README"
     },
     {
-      "repo": "IOSTaskMan",
-      "sha": "4866c5d",
-      "url": "https://github.com/SSTGxf/IOSTaskMan/commit/4866c5d1aebd8405178324d595dece6d0ac25132",
-      "date": "2026-12-13T15:43:18Z",
-      "message": "Link Windows hardware test instructions from README"
+      "repo": "Catalyst",
+      "sha": "6d42aa0",
+      "url": "https://github.com/SSTGxf/Catalyst/commit/6d42aa0abcbf6564591650d1e3f8ea452113a6cf",
+      "date": "2026-12-26T17:31:07Z",
+      "message": "docs: add centered project badges to README"
+    },
+    {
+      "repo": "Architect",
+      "sha": "607fe9c",
+      "url": "https://github.com/SSTGxf/Architect/commit/607fe9ce63985eaf8b2a0a3afc5da3a36dd77ae9",
+      "date": "2026-12-26T17:31:05Z",
+      "message": "docs: add centered project badges to README"
     },
     {
       "repo": "BioCompute-RDNA",
-      "sha": "35a8d29",
-      "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/35a8d29293aef12b64d350806f72af17522e351d",
-      "date": "2026-12-13T14:45:30Z",
-      "message": "v0.9.6 acceptance: stock-only matched V2.2 control, throughput gate and release-candidate documentation"
+      "sha": "e540717",
+      "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/e540717df0deeca8be61974f9420f710b9daeacd",
+      "date": "2026-12-26T17:31:04Z",
+      "message": "docs: add centered project badges to README"
+    },
+    {
+      "repo": "Pinyon-NFG",
+      "sha": "c147166",
+      "url": "https://github.com/SSTGxf/Pinyon-NFG/commit/c147166e5f65249a3600957c989e11cb45d304aa",
+      "date": "2026-12-26T17:31:02Z",
+      "message": "docs: add centered project badges to README"
+    },
+    {
+      "repo": "BioLLM",
+      "sha": "5b1fd42",
+      "url": "https://github.com/SSTGxf/BioLLM/commit/5b1fd429404554c71ca483b45569d43b9dd3ffc7",
+      "date": "2026-12-26T17:31:00Z",
+      "message": "docs: add centered project badges to README"
     }
   ]
 }
