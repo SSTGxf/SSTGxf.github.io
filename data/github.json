@@ -1,16 +1,52 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T17:31:32Z",
+  "generated_at": "2026-12-26T20:11:54Z",
   "repos": [
+    {
+      "name": "BioCompute-RDNA",
+      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
+      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-13T10:10:11Z",
+      "pushed_at": "2026-12-26T18:43:37Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "Trinity-Network",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Trinity-Network",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-26T17:38:35Z",
+      "pushed_at": "2026-12-26T18:17:20Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "SSTGxf",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-09T06:29:07Z",
+      "pushed_at": "2026-12-26T17:33:30Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
     {
       "name": "vodka-legacy-i7-4790-",
       "description": "Vodka Legacy — independent legacy-GPU compatibility fork of Vodka/LARP. Compute-based Mesh Shader emulation, no-barycentrics and non-RT support for Volta, Pascal, RDNA 1 and older GPUs. Independent release numbering.",
       "html_url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-",
-      "language": null,
+      "language": "HLSL",
       "stargazers_count": 0,
       "forks_count": 0,
-      "updated_at": "2026-12-25T22:43:01Z",
-      "pushed_at": "2026-12-26T17:31:18Z",
+      "updated_at": "2026-12-26T18:31:26Z",
+      "pushed_at": "2026-12-26T17:32:08Z",
       "default_branch": "vodka-patch",
       "visibility": "public"
     },
@@ -22,7 +58,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-26T17:31:16Z",
+      "pushed_at": "2026-12-26T17:31:34Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -35,18 +71,6 @@
       "forks_count": 0,
       "updated_at": "2026-12-16T23:35:59Z",
       "pushed_at": "2026-12-26T17:31:14Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "BioCompute-RDNA",
-      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
-      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-13T10:10:11Z",
-      "pushed_at": "2026-12-26T17:31:13Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -123,18 +147,6 @@
       "visibility": "public"
     },
     {
-      "name": "SSTGxf",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-09T06:29:07Z",
-      "pushed_at": "2026-12-26T17:30:58Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
       "name": "DX11-Shift-Engine",
       "description": "Clean-room native Vulkan engine for Forza Horizon 1 (with added DX11 support)",
       "html_url": "https://github.com/SSTGxf/DX11-Shift-Engine",
@@ -205,27 +217,29 @@
       "pushed_at": "2026-12-26T17:30:47Z",
       "default_branch": "main",
       "visibility": "public"
-    },
-    {
-      "name": "Trinity-Network",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/Trinity-Network",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-26T17:20:29Z",
-      "pushed_at": "2026-12-26T17:20:55Z",
-      "default_branch": "main",
-      "visibility": "public"
     }
   ],
   "activity": [
     {
+      "repo": "Trinity-Network",
+      "sha": "72cb83b",
+      "url": "https://github.com/SSTGxf/Trinity-Network/commit/72cb83bd01f52724673b2b2afa2416217a3432a9",
+      "date": "2026-12-26T18:15:29Z",
+      "message": "Trinity 0.2.1: private LAN observations, multi-GPU reporting and pinned route failover"
+    },
+    {
+      "repo": "SSTGxf",
+      "sha": "a8aebb1",
+      "url": "https://github.com/SSTGxf/SSTGxf/commit/a8aebb13a3edfd07743b79f3d768b1fd2ee26aa4",
+      "date": "2026-12-26T17:33:30Z",
+      "message": "Describe all 18 public repositories in the profile project tables"
+    },
+    {
       "repo": "vodka-legacy-i7-4790-",
-      "sha": "02c13aa",
-      "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/02c13aa44ec7a36e657653de0c3ae109f0d18e25",
-      "date": "2026-12-26T17:31:18Z",
-      "message": "docs: add centered project badges to README"
+      "sha": "0120be5",
+      "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/0120be5a66fc0b429e59651724d34a106acbb146",
+      "date": "2026-12-26T17:32:08Z",
+      "message": "Update README.md"
     },
     {
       "repo": "Zero",
@@ -260,20 +274,6 @@
       "sha": "e540717",
       "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/e540717df0deeca8be61974f9420f710b9daeacd",
       "date": "2026-12-26T17:31:04Z",
-      "message": "docs: add centered project badges to README"
-    },
-    {
-      "repo": "Pinyon-NFG",
-      "sha": "c147166",
-      "url": "https://github.com/SSTGxf/Pinyon-NFG/commit/c147166e5f65249a3600957c989e11cb45d304aa",
-      "date": "2026-12-26T17:31:02Z",
-      "message": "docs: add centered project badges to README"
-    },
-    {
-      "repo": "BioLLM",
-      "sha": "5b1fd42",
-      "url": "https://github.com/SSTGxf/BioLLM/commit/5b1fd429404554c71ca483b45569d43b9dd3ffc7",
-      "date": "2026-12-26T17:31:00Z",
       "message": "docs: add centered project badges to README"
     }
   ]
