@@ -1,16 +1,40 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T20:44:56Z",
+  "generated_at": "2026-12-28T13:21:01Z",
   "repos": [
+    {
+      "name": "BioLLM",
+      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
+      "html_url": "https://github.com/SSTGxf/BioLLM",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-10T20:43:28Z",
+      "pushed_at": "2026-12-28T09:49:54Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "BioCompute-RDNA",
+      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
+      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-28T08:44:55Z",
+      "pushed_at": "2026-12-28T09:41:30Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
     {
       "name": "Skate-2-DX11-Backend-",
       "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
       "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
-      "language": null,
+      "language": "C",
       "stargazers_count": 0,
       "forks_count": 0,
-      "updated_at": "2026-12-27T16:36:26Z",
-      "pushed_at": "2026-12-27T20:17:58Z",
+      "updated_at": "2026-12-28T07:06:10Z",
+      "pushed_at": "2026-12-28T07:21:30Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -22,31 +46,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-27T11:15:07Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "BioLLM",
-      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
-      "html_url": "https://github.com/SSTGxf/BioLLM",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-10T20:43:28Z",
-      "pushed_at": "2026-12-27T09:55:53Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "BioCompute-RDNA",
-      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
-      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-13T10:10:11Z",
-      "pushed_at": "2026-12-26T18:43:37Z",
+      "pushed_at": "2026-12-27T20:44:57Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -233,11 +233,25 @@
   ],
   "activity": [
     {
+      "repo": "BioLLM",
+      "sha": "da9a56c",
+      "url": "https://github.com/SSTGxf/BioLLM/commit/da9a56c5cbb34fc5cb1acd809df300e4d4d44590",
+      "date": "2026-12-28T09:49:53Z",
+      "message": "Refresh BioLLM roadmap and document native BioCompute training ecosystem"
+    },
+    {
+      "repo": "BioCompute-RDNA",
+      "sha": "8f46e7a",
+      "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/8f46e7a6babd971159f0e976f88d0afae6e58503",
+      "date": "2026-12-28T09:41:30Z",
+      "message": "Refresh README for Phoenix and physical Apex 4.1 RDNA2 validation"
+    },
+    {
       "repo": "Skate-2-DX11-Backend-",
-      "sha": "f68c8bb",
-      "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/commit/f68c8bb821854b69b15862389a21a2fcfec59703",
-      "date": "2026-12-27T20:17:56Z",
-      "message": "Document the Direct3D 11 backend, its testing and its limits"
+      "sha": "149f68f",
+      "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/commit/149f68f95e87e00a5ce4fdf7517587a8b8075ca5",
+      "date": "2026-12-28T07:21:28Z",
+      "message": "Ignore a harmless debug layer message that a split log had hidden"
     },
     {
       "repo": "Trinity-Network",
@@ -272,20 +286,6 @@
       "sha": "35a08fa",
       "url": "https://github.com/SSTGxf/SplitFrame-/commit/35a08fa9fc597f62e67ec3dbf52c60fe3d96b224",
       "date": "2026-12-26T17:31:09Z",
-      "message": "docs: add centered project badges to README"
-    },
-    {
-      "repo": "Catalyst",
-      "sha": "6d42aa0",
-      "url": "https://github.com/SSTGxf/Catalyst/commit/6d42aa0abcbf6564591650d1e3f8ea452113a6cf",
-      "date": "2026-12-26T17:31:07Z",
-      "message": "docs: add centered project badges to README"
-    },
-    {
-      "repo": "Architect",
-      "sha": "607fe9c",
-      "url": "https://github.com/SSTGxf/Architect/commit/607fe9ce63985eaf8b2a0a3afc5da3a36dd77ae9",
-      "date": "2026-12-26T17:31:05Z",
       "message": "docs: add centered project badges to README"
     }
   ]
