@@ -1,0 +1,1220 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-29 (UTC)",
+  "projects": {
+    "BioCompute-RDNA": {
+      "title": "BioCompute / Apex / Fermi",
+      "category": "AI & compute",
+      "version": "v0.9.8 · Apex V4.2 Phoenix / DX11 v0.1 draft",
+      "stage": "Physical + candidate",
+      "summary": "Native GPU compute and transformer training runtime. Apex provides the Radeon Vulkan performance path · Project Fermi extends the same BioCompute distribution with Direct3D 11 GEMM for older GPUs.",
+      "architecture": [
+        "BioLLM tensors & tokens",
+        "Runtime / backend selection",
+        "Apex Vulkan or Fermi DX11",
+        "Loss, checkpoints & profiling"
+      ],
+      "features": [
+        "C++/Vulkan native transformer training: causal attention, LayerNorm, GELU, dropout, tied embeddings, GPU gradients and AdamW · Python tooling for tokenization, orchestration and Control Center.",
+        "Apex Phoenix V4.2 adds N10/N21/N22 architecture dispatch, V5 packed FP16 GEMM, measured kernel selection, graph replay, GPU-resident loss scaling, bounded streaming Checkpoint Engine V3 and hardware probes.",
+        "DX11 Fermi draft PR #3: DXGI explicit physical adapter, FL 11_0/cs_5_0, F0–F8 GEMM implementations plus F9 selection, 1024 MiB configurable budget, pooled SRV/UAV buffers, staging/offload, TDR row chunking, device-loss recovery, portable Vulkan loader and CPU reference.",
+        "Catalyst tuner selects correctness-gated configurations · Trinity bridge submits fixed-argv approved jobs. Specialized Apex executables are still separate within the runtime · unified DX11 currently implements GEMM and fused epilogues."
+      ],
+      "metrics": [
+        [
+          "24,340 tok/s",
+          "RX 6950 XT solo",
+          "Apex 4.1 packed FP16 · 1,000 steps · stock · end-to-end 23,794."
+        ],
+        [
+          "24,751 tok/s",
+          "RX 6950 XT paired",
+          "Packed FP16 · 1,000 steps · end-to-end 24,193."
+        ],
+        [
+          "17,264 tok/s",
+          "RX 6700 XT paired",
+          "FP32 · 1,000 steps · end-to-end 16,868."
+        ],
+        [
+          "42,015 tok/s",
+          "Concurrent training rates",
+          "41,062 tok/s sum of E2E rates · independent workers, not shared-model wall-clock rate."
+        ],
+        [
+          "13,783.6 GFLOPS",
+          "RX 6950 XT packed FP16 GEMM",
+          "V3.1 1024³ best tile · physical microbenchmark."
+        ],
+        [
+          "5,268.7 / 2,815.2 GFLOPS",
+          "RDNA2 batched FP32, 1024³",
+          "6950 XT / 6700 XT · same documented test."
+        ],
+        [
+          "866.424 GFLOPS",
+          "RX 5700 XT historical FP32",
+          "v0.9 variant 2 · 1.442× baseline. Later 1,396.501 single-dispatch FP32 in v0.9.2."
+        ],
+        [
+          "2,031.488 GFLOPS",
+          "RX 5700 XT native FP16",
+          "v0.9.4 batch 16 · FP32 control 1,942.073."
+        ],
+        [
+          "8,399 tokens/s",
+          "RX 5700 XT historical run",
+          "v0.9.6, 100 steps operator report · stock E2E 5,907.16."
+        ],
+        [
+          "~942 / 949 / 1,032 GFLOPS",
+          "GTX 570 preliminary medians",
+          "911 / 918 / 999.8 MHz observations. Original timing bug and reduced call counts prevent certification."
+        ],
+        [
+          "1,506.23 GFLOPS",
+          "GTX 570 F4 peak report",
+          "1536³ · provisional, earlier invalid timestamp readings and rectangular errors."
+        ],
+        [
+          "999.8 MHz",
+          "GTX 570 logged clock peak",
+          "1,999.7 MHz shader · 43 samples with ≥90% load at peak · no sustained stability claim."
+        ]
+      ],
+      "validation": [
+        "2026-12-28: Apex V4.1 54,419,200 parameters, B8/T128/D640, 10 layers and 10 heads, stock RDNA2. Both independent 1,000-step runs passed documented numerical/recovery gates. Raw logs linked below.",
+        "Phoenix V4.2: software Vulkan functional tests and RGA offline compiler pass · all 23 V5 and retained kernels compile for documented targets. Physical V4.2 Radeon testing pending.",
+        "Fermi PR #3 reports offline regression and all 819 standard configurations executed in lavapipe · Windows WARP and HLSL cs_5_0 compile tests, launcher smoke and packaging passed. Patch cfcea1a adds host-event timing fallback, above-peak rejection and fixes out-of-bounds loads.",
+        "Physical GTX 570: repository documents adapter selection, CPU-reference validation and memory tests passing on driver 388.13. Later operator screenshots show benchmark exit 1, irregular-shape errors, device-lost event, and near-1 TFLOPS reported medians. 30-minute correct sustained performance remains unqualified.",
+        "Telemetry CSV (operator supplied, Dec 28 local): 4,294 samples / 872.0 s · 0.202 s median cadence. 291 samples at 999.8 MHz (~59.1 s sampled total), 43 at ≥90% load (~8.74 s) · longest contiguous peak-clock interval 11.98 s. Final 459.27 s at 405 MHz, median 78% core load. This corroborates the reported P3 lockout behavior, but actual P-state ID was not logged. Temperature range 30–38 °C is specific to this capture · power/VRM sensors invalid or uncalibrated."
+      ],
+      "limitations": "Fermi v0.1 is still a draft · complete correct transformer training is Vulkan-only. No certified GTX 570 throughput or 30-minute stability result · the CSV does not establish power draw or GPU timing. Synthetic training tokens/s does not establish biological accuracy. Physical V4.2 Radeon results are not yet documented. True synchronized multi-GPU training is not established.",
+      "next": "Validate the corrected DX11 package at stock clocks using CPU parity, host-event timings, full shape suite and 30-minute stress · then measure clock scaling and real training support. Qualify Phoenix on RDNA1/2 and implement shared-model distribution.",
+      "sources": [
+        {
+          "label": "Apex 4.1 physical report",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/main/docs/RDNA2-VALIDATION-20261228.md"
+        },
+        {
+          "label": "Raw paired 1,000-step logs",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/tree/main/evidence/rdna2-validation-20261228/pair-test-1000"
+        },
+        {
+          "label": "Phoenix architecture & gates",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/main/docs/APEX42-PHOENIX.md"
+        },
+        {
+          "label": "Fermi DX11 design & first hardware test",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/cfcea1a07956acd79d9e515071f8789f3e24699c/docs/DX11-FERMI-V01.md"
+        },
+        {
+          "label": "Draft Fermi PR #3",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/pull/3"
+        },
+        {
+          "label": "Timing and bounds fix",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/cfcea1a07956acd79d9e515071f8789f3e24699c"
+        },
+        {
+          "label": "RX 5700 XT evidence",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/main/docs/RX5700XT-PHYSICAL-EVIDENCE-20261213.md"
+        },
+        {
+          "label": "Historical endurance",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/main/docs/ENDURANCE-V091.md"
+        },
+        {
+          "label": "Derived telemetry summary (no raw log)",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/blob/main/data/fermi-telemetry.json"
+        },
+        {
+          "label": "Sensor summary algorithm",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/blob/main/scripts/summarize_fermi.py"
+        }
+      ]
+    },
+    "BioLLM": {
+      "title": "BioLLM · Sinclair & Yamanaka",
+      "category": "AI & compute",
+      "version": "Studio Unified RC1 · v1.0 RC3 tagged",
+      "stage": "CI + physical companion",
+      "summary": "Biology-focused intelligence platform with distinct educational language and protein research models, local inference, evaluation and a native GPU training workflow.",
+      "architecture": [
+        "Biology corpus / protein sequences",
+        "Tokenizer + model",
+        "BioCompute or PyTorch",
+        "Evaluation / checkpoint / inference"
+      ],
+      "features": [
+        "Sinclair native benchmark: decoder transformer, 54,419,200 parameters, 10 layers, 10 heads, width 640, sequence 128, 8,000 BPE vocabulary · 147M is a larger experimental profile.",
+        "Yamanaka: amino-acid sequence transformer (25-token vocabulary), tool-assisted biological hypothesis research · Yamanaka State v0.2.3 is a separate observational research engine with donor/cohort audit, batch confounding checks, matched baselines and sensitivity analysis.",
+        "Unified RC1 Windows Studio consolidates Cortex training, portable runtime, model selection/import/export, safe checkpoint resume, separate training/validation loss charts, local Sinclair inference and Yamanaka tabs. Starts on 54M v31-fp32 · 147M uses cortex-fp32.",
+        "Dataset and evaluation pipelines use train-only tokenization, held-out metrics, leakage-controlled evaluation, heuristic baselines and reproducible configurations."
+      ],
+      "metrics": [
+        [
+          "54.419M",
+          "Sinclair native parameters",
+          "Full architecture physical companion V4.1 benchmark."
+        ],
+        [
+          "147M",
+          "Larger Studio profile",
+          "Engineering/training candidate · no qualified biological checkpoint."
+        ],
+        [
+          "3.36M chars",
+          "Historical biology corpus",
+          "Historical Sinclair v0.1 corpus · OpenStax, longevity and Q&A."
+        ],
+        [
+          "9/40 → 31/40",
+          "Historical v0.1 → v0.2 MCQ",
+          "22.5% → 77.5%, contaminated v0.2 benchmark · 27 of 40 appeared verbatim in training."
+        ],
+        [
+          "4 / 4 CI jobs",
+          "Unified RC1, Dec 28",
+          "Linux/Windows contract tests, small Vulkan smoke and Windows Studio EXE/package self-check."
+        ],
+        [
+          "100,000 tok/s",
+          "Coordinated throughput goal",
+          "Engineering goal, not reached."
+        ]
+      ],
+      "validation": [
+        "Latest Studio candidate commit 6111c03 restored the training dashboard, 54M default and purple loss chart. GitHub Actions 52374760910: four jobs successful · previous release RC3 remains tagged separately.",
+        "v0.1 train loss 6.1973 and best validation loss 5.1262 at 500 CPU steps · v0.2 T4 run 10,000 steps, train loss 1.9171. Earlier split and MCQ contamination prevent a clean reasoning claim.",
+        "BioCompute’s 42,015 concurrent training tok/s is physical synthetic throughput across independent workers, not the accuracy or inference rate of BioLLM. See the BioCompute profile.",
+        "Yamanaka State has protocol/implementation evidence · no real cohort biological results yet."
+      ],
+      "limitations": "Studio CI is software and packaging validation. No new full-size 147M physical validation in Unified RC1. Starter training begins from random weights and is a pipeline check. Educational research only · no clinical or predictive efficacy claims.",
+      "next": "Run independent sealed and free-form evaluation, qualify full native checkpoints on physical Radeon, improve conversation quality, then use Trinity for coordinated jobs.",
+      "sources": [
+        {
+          "label": "Unified RC1 model and setup",
+          "url": "https://github.com/SSTGxf/BioLLM/blob/6111c033a572751b6cc758c541e144867f8d9379/docs/UNIFIED-RC1.md"
+        },
+        {
+          "label": "Unified RC1 build",
+          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52374760910"
+        },
+        {
+          "label": "Training history",
+          "url": "https://github.com/SSTGxf/BioLLM/blob/main/docs/TRAINING.md"
+        },
+        {
+          "label": "Evaluation methodology",
+          "url": "https://github.com/SSTGxf/BioLLM/blob/main/docs/EVALUATION.md"
+        },
+        {
+          "label": "Yamanaka State protocol",
+          "url": "https://github.com/SSTGxf/BioLLM/blob/main/docs/YAMANAKA-STATE-V23.md"
+        },
+        {
+          "label": "Native runtime evidence",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/main/docs/RDNA2-VALIDATION-20261228.md"
+        }
+      ]
+    },
+    "Trinity-Network": {
+      "title": "Trinity Network",
+      "category": "AI & compute",
+      "version": "v0.2.1 pairing preview",
+      "stage": "Offline + CI",
+      "summary": "Local-first distributed control plane for hardware inventory, job execution and artifact delivery across heterogeneous Windows computers.",
+      "architecture": [
+        "Operator / MCP",
+        "SQLite host & job queue",
+        "Pinned TLS / fixed relay",
+        "Local & remote worker processes"
+      ],
+      "features": [
+        "Python 3.10+ dependency-light runtime, authenticated worker and operator roles, heartbeat, cancellation, restart recovery, dashboard, SHA-256 verified artifact staging in 256 KiB chunks.",
+        "One-use 10-minute pairing invitations, persistent paired identities, passive private-LAN neighbor observations, multi-adapter discovery, explicit route failover · fixed relay forwards TLS without terminating it.",
+        "Intended topology: Ryzen 7 3800X / RX 5700 XT host · i7-7700HQ / GTX 1060 gateway · i7-4790 / GTX 570 legacy node. GPUs can move between machines for experiments.",
+        "MCP adapter exposes node/telemetry/job/result tools. Fixed local approval profiles govern custom execution · DX11 Fermi branch provides remote benchmark bridge."
+      ],
+      "metrics": [
+        [
+          "23/23",
+          "Python tests",
+          "v0.2.1 local Linux validation."
+        ],
+        [
+          "6/6",
+          "Node UI tests",
+          "v0.2.1 local validation."
+        ],
+        [
+          "3/3",
+          "Logical CPU jobs",
+          "Local demo, three worker subprocesses, not three physical PCs."
+        ],
+        [
+          "v0.2.1",
+          "Windows agent",
+          "Released preview · build and validation CI passed."
+        ]
+      ],
+      "validation": [
+        "2026-12-26 v0.2.1 offline tests cover filtered neighbor fixtures, duplicate MACs, discrete GPU attribution, direct path preference, simulated failures and authenticated pinned fallback.",
+        "Windows build and Trinity validation workflows successful on main · local RDP management and device visibility reported by operator. RDP is independent of the agent's transport."
+      ],
+      "limitations": "Physical cluster pairing, actual Ethernet/relay throughput, live GPU telemetry, multi-machine worker reliability and same-model synchronized training remain qualification goals. Shared memory is not a single physical GPU resource.",
+      "next": "Verify real worker pairing and reconnect on LAN, benchmark application payload throughput, run approved BioCompute jobs and add adaptive distributed training.",
+      "sources": [
+        {
+          "label": "Validation log",
+          "url": "https://github.com/SSTGxf/Trinity-Network/blob/main/docs/VALIDATION.md"
+        },
+        {
+          "label": "Network discovery",
+          "url": "https://github.com/SSTGxf/Trinity-Network/blob/main/docs/NETWORK.md"
+        },
+        {
+          "label": "Pairing protocol",
+          "url": "https://github.com/SSTGxf/Trinity-Network/blob/main/docs/PAIRING.md"
+        },
+        {
+          "label": "Windows agent release",
+          "url": "https://github.com/SSTGxf/Trinity-Network/releases/tag/v0.2.1"
+        }
+      ]
+    },
+    "Catalyst": {
+      "title": "Catalyst · Autonomous optimization",
+      "category": "Developer tools",
+      "version": "v0.9.9.2-dev",
+      "stage": "Offline + physical study",
+      "summary": "Measurement-driven software optimization engine and Studio for finding, validating and reviewing performance improvements across external repositories.",
+      "architecture": [
+        "Pinned commit / isolated worktree",
+        "Generate bounded candidates",
+        "Correctness + repeated benchmarks",
+        "Independent confirmation / reviewable patch"
+      ],
+      "features": [
+        "Python orchestration, Git revision isolation, CMake/CTest and standalone executable discovery, CPU profiling, GPU counters, instrumented Vulkan kernel objectives and PresentMon frame-time objectives.",
+        "Candidate mutation domains include guarded compiler/IPO settings, C/C++ and Python marked sites, Clang-verified unsigned power-of-two transforms, shader options with explicit GPU objectives · adaptive, random and exhaustive search.",
+        "Multi-objective Pareto ranking, deterministic manifests, persistent opt-in SQLite history, baseline drift guards, independent confirmation, checkpoint recovery, Studio and mobile alpha.",
+        "v0.9.9.2 generates unique per-project descriptors and immutable experiment plans without overwriting committed configuration · use actual resolved benchmark executable and fixed arguments."
+      ],
+      "metrics": [
+        [
+          "28.27%",
+          "Exhaustive reduction",
+          "Physical RX 5700 XT v0.6.5 study."
+        ],
+        [
+          "29.37%",
+          "Adaptive reduction",
+          "Separate physical study, not controlled A/B superiority."
+        ],
+        [
+          "8 vs 15",
+          "Candidate trials",
+          "Adaptive vs exhaustive separate v0.6.5 runs."
+        ],
+        [
+          "76 tests / 2 skips",
+          "Historical v0.6.5 suite",
+          "Reported by collaborator · current CI independently visible."
+        ]
+      ],
+      "validation": [
+        "2026-12-26 Catalyst CI and Windows Studio EXE workflows successful. v0.9.9.2 documentation describes reviewed native benchmark resolution and bounded AST transforms.",
+        "Historical v0.6.5 results and v0.6.7 multiobjective protocol explicitly separate measurements, regression gates and confirmations."
+      ],
+      "limitations": "Physical qualification on independent projects and broader auto instrumentation remain open. Reported reduction is workload-specific · never universal. Catalyst exports reviewable patches and does not automatically merge variants.",
+      "next": "Connect to Fermi’s corrected benchmark, expand independent hardware validation and quantify actual end-to-end improvements against matched baselines.",
+      "sources": [
+        {
+          "label": "v0.9.9.2 development notes",
+          "url": "https://github.com/SSTGxf/Catalyst/blob/main/docs/v0.9.9.2.md"
+        },
+        {
+          "label": "v0.6.7 results / methodology",
+          "url": "https://github.com/SSTGxf/Catalyst/blob/main/docs/v0.6.7.md"
+        },
+        {
+          "label": "Application benchmarking",
+          "url": "https://github.com/SSTGxf/Catalyst/blob/main/docs/application-benchmark.md"
+        }
+      ]
+    },
+    "GTX-570-Driver": {
+      "title": "Ferrox · GTX 570 driver",
+      "category": "Graphics & drivers",
+      "version": "v0.5.9 diagnostic / v0.6.0-alpha branch",
+      "stage": "CI + diagnostic research",
+      "summary": "Independent Windows GF110 display-driver research with read-only hardware diagnostics, device-specific recovery and a firmware-framebuffer experiment.",
+      "architecture": [
+        "PCI / VBIOS identification",
+        "GF110 diagnostic / hardware policy",
+        "WDDM display-only candidate",
+        "Future UMD / compiler / submission"
+      ],
+      "features": [
+        "GF110 PCI identity, ROM fingerprints, read-only clock/power/VRAM partition evidence, HPD/DDC candidate, engine-enable observation · WDDM diagnostic intentionally refuses operational StartDevice.",
+        "FerroxSetup and Panel support local packaging, explicit device binding, original driver export and signing diagnostics · no automatic boot-security or trust changes.",
+        "v0.6.0-alpha separate FerroxDisplay.sys uses a confirmed VBIOS-initialized 32-bit linear framebuffer with one source/output/mode and CPU dirty-pixel copies, no GPU register programming or acceleration.",
+        "Long-term kernel display, memory, scheduling, interrupts and submission plus user-mode Direct3D/Vulkan/compiler research · advertise only validated capabilities."
+      ],
+      "metrics": [
+        [
+          "v0.5.8-RC.2",
+          "Panel release",
+          "Includes v0.5.7 diagnostic · not a functional GPU replacement."
+        ],
+        [
+          "v0.6.0-alpha",
+          "Firmware display branch",
+          "WDK compile/link/sign/stage success in CI (Dec 25)."
+        ],
+        [
+          "999.8 MHz",
+          "Physical GTX 570 clock experiment",
+          "Telemetry from BioCompute test, using NVIDIA driver, not Ferrox."
+        ],
+        [
+          "10 reboots",
+          "Firmware display test gate",
+          "Target, not completed."
+        ]
+      ],
+      "validation": [
+        "Latest main WDDM diagnostic and portable research workflows passed Dec 26. Firmware display branch CI passed Dec 25 · commit 31dfe57 explicitly states no physical execution of new display driver.",
+        "The GTX 570 physical compute test is through NVIDIA 388.13, with later HWiNFO clock evidence. It provides hardware research context but does not validate Ferrox.",
+        "Startup diagnostic package is test-signed · current production display functionality remains blocked."
+      ],
+      "limitations": "No verified Ferrox desktop, hardware command submission, shader backend, Vulkan ICD, native acceleration or DXR. Do not confuse package staging with successful running driver. No VBIOS flash claimed.",
+      "next": "Perform isolated firmware-display hardware qualification, validate safe boot/uninstall, then progress GF110 engine initialization and command submission.",
+      "sources": [
+        {
+          "label": "v0.5.9 startup capture",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/blob/main/docs/V059.md"
+        },
+        {
+          "label": "v0.6.0-alpha firmware display",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/blob/31dfe57b09f27912140a21c3f5baeb3752687865/docs/V060.md"
+        },
+        {
+          "label": "Alpha CI",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/51696855773"
+        },
+        {
+          "label": "Planned driver design",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/blob/main/docs/DESIGN.md"
+        }
+      ]
+    },
+    "Zero": {
+      "title": "ZERO · Zen Execution & Runtime Optimization",
+      "category": "AI & compute",
+      "version": "v0.3.1 Orchestrator / ZERO RT",
+      "stage": "Physical documented",
+      "summary": "Windows x64 CPU FP32 matrix engine and standalone procedural ray-tracing research targeting Zen 2, with optional DirectCompute comparisons on physical GPUs.",
+      "architecture": [
+        "Scene / matrix workload",
+        "Zen 2 AVX2-FMA or D3D11",
+        "BVH traversal / tile scheduler",
+        "FP64 parity / offscreen throughput"
+      ],
+      "features": [
+        "Assembly 6×16 FP32 register blocking with 12 YMM accumulators, panel packing, K-blocked reductions, pinned workers, prefetch, spin or barrier dispatch and plan revalidation.",
+        "DirectCompute FL 11_0 Fermi and Radeon test paths · standalone CPU ray tracer with procedural courtyard, SAH/BVH-style traversal, reflections and shadows · grouped traversal shader advances lanes to leaves.",
+        "CPU scheduler checks matrix output against FP64. Paired benchmarks alternate order · GPU results use same uploaded buffers and verify hashes after samples."
+      ],
+      "metrics": [
+        [
+          "893.82 GFLOPS",
+          "CPU fixed packed-B panel median",
+          "v0.3.1 1024², paired baseline 842.23 · median +5.59%."
+        ],
+        [
+          "834.33 GFLOPS",
+          "CPU repack-B median",
+          "Baseline 750.60 · median +10.32% in nine pairs."
+        ],
+        [
+          "849.60 / 778.65 GFLOPS",
+          "60-second sustained CPU",
+          "Fixed/repack, targets 900/850 remain open."
+        ],
+        [
+          "379.84 FPS",
+          "RX 5700 XT shaded RT",
+          "720p, 1M triangles, offscreen, CPU 36.65 in same documented run."
+        ],
+        [
+          "61.54 FPS",
+          "GTX 570 grouped RT",
+          "Same-buffer paired 720p 1M triangles · original 41.56, median pair +48.43%."
+        ],
+        [
+          "44.46 FPS",
+          "CPU courtyard",
+          "720p, hard shadows + one reflection bounce."
+        ],
+        [
+          "75.96 FPS",
+          "Historical experimental run B",
+          "Developer-reported · 113.30 MRays/s, separate from run A 37.44 FPS / 130.86 MRays/s."
+        ]
+      ],
+      "validation": [
+        "v0.3.1 physical CPU results documented in README: 9/9 pair wins for both packing paths, maximum checked absolute error 0.000078127 in 60-second runs.",
+        "RT paired shader check: all 12 configurations passed · 36 shaded pixels differ >3 levels in million-triangle 720p comparison · all shadow decisions match. Some small-scene regressions justify optional grouped mode.",
+        "Geometry RT experimental validation CI passed Dec 18 · branch tests are separate from physical benchmarks."
+      ],
+      "limitations": "Offscreen FPS excludes presentation, upload and readback. Million-triangle scene subdivides static surfaces, so this is not integrated commercial-game ray tracing. CPU compute cannot be equated directly to GPU peak.",
+      "next": "Optimize retained variants, test dynamic geometry and exact workload parity, then explore CPU provider integration with BioCompute.",
+      "sources": [
+        {
+          "label": "CPU scheduler performance and tests",
+          "url": "https://github.com/SSTGxf/Zero/blob/main/README.md"
+        },
+        {
+          "label": "GPU / CPU RT comparisons",
+          "url": "https://github.com/SSTGxf/Zero/blob/main/RT.md"
+        },
+        {
+          "label": "Geometry RT CI",
+          "url": "https://github.com/SSTGxf/Zero/actions/runs/50414159707"
+        }
+      ]
+    },
+    "SplitFrame-": {
+      "title": "SplitFrame Studio / Mirage",
+      "category": "Graphics & drivers",
+      "version": "v0.5.4 display-delivery candidate",
+      "stage": "Partial physical + CI",
+      "summary": "Asymmetric external dual-GPU frame interpolation that captures the render GPU’s window and generates intermediate frames on a second adapter without modifying the game.",
+      "architecture": [
+        "Windows Graphics Capture / render GPU",
+        "Downsample + staging / bounded handoff",
+        "DX11 HLSL motion / interpolation",
+        "Present + ETW verification"
+      ],
+      "features": [
+        "C++ native Mirage + C# .NET 8 Studio / WebView2, independent source and FG devices, adaptive 360–1080p transfer, reusable CPU buffers, dynamic texture uploads, private output UAVs.",
+        "Temporal block-based estimation with 2×/3× ceiling and auto refresh-aware scheduling, distinct capture deduplication, real-frame priority, deadline expiration, queue rebasing and recovery.",
+        "DXGI flip/legacy paths, synchronized native presentation, production and retirement events, watchdog, CSV telemetry and checksum-pinned PresentMon 2.6.1."
+      ],
+      "metrics": [
+        [
+          "5 unique captures/s",
+          "Historical v0.2 source rate",
+          "Physical RX 5700 XT + GTX 570 · 10 Present calls/s."
+        ],
+        [
+          "262.6 / 181.6 ms",
+          "Historical capture/upload and pair wall time",
+          "v0.2 · not input latency."
+        ],
+        [
+          "2× / 3×",
+          "Configured interpolation ceilings",
+          "Target / requested cadence, not displayed FPS."
+        ],
+        [
+          "20 s",
+          "ETW verification window",
+          "Per-chain display-change intervals, drop and QPC correlation."
+        ]
+      ],
+      "validation": [
+        "Latest Mirage Windows build successful Dec 26 · WARP tests check motion, transfer, color/order, scheduling and resource handling · UI bridge validation and Windows packaging.",
+        "Physical v0.2 measurements are documented. Newer synchronized delivery is a candidate · accepted Present calls and generated frames require independent displayed-frame and visual validation."
+      ],
+      "limitations": "No current verified displayed FPS uplift, visual quality, input latency or hardware stability claim. CPU staging and PCIe bandwidth can dominate · WARP does not measure GTX 570 performance.",
+      "next": "Retest same scene with capture-only, native game, real-only and auto/fixed FG · compare independently measured display rates, P95 latency and distinct content.",
+      "sources": [
+        {
+          "label": "Mirage architecture & release notes",
+          "url": "https://github.com/SSTGxf/SplitFrame-/blob/main/README.md"
+        },
+        {
+          "label": "Windows build",
+          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51982967193"
+        },
+        {
+          "label": "Source & verification tools",
+          "url": "https://github.com/SSTGxf/SplitFrame-/tree/main"
+        }
+      ]
+    },
+    "Skate-2-DX11-Backend-": {
+      "title": "Skate 2 · DX11 ReXGlue backend",
+      "category": "Graphics & drivers",
+      "version": "Experimental DX11 · build 3e2a516 evidence",
+      "stage": "Physical documented",
+      "summary": "Experimental Direct3D 11 feature-level 11_0 backend beside the upstream DX12 runtime in a ReXGlue-based community PC port. Users provide their own game files.",
+      "architecture": [
+        "Guest graphics commands",
+        "D3D11 render/EDRAM translation",
+        "Staging / tile resolves",
+        "GPU and frame telemetry"
+      ],
+      "features": [
+        "Adapter selection for older cards, shader and render-target/EDRAM translations, stencil handling, transfer reduction, explicit runtime profiling, build/launcher diagnostics and original upstream DX12 fallback.",
+        "Latest successful GPU runtime CI fixes debug-layer reporting · documented physical sessions distinguish whole-session average, gameplay (3500+ draws) and 1% low."
+      ],
+      "metrics": [
+        [
+          "44.1 FPS",
+          "GTX 570 optimized gameplay",
+          "Dec 27 22:29, 1×, unlimited, 70 s · 12.2 FPS 1% low · whole session 45.1."
+        ],
+        [
+          "15.5 FPS",
+          "GTX 570 optimizations off",
+          "Dec 27 22:23, same build 3e2a516, 1× · 5.5 FPS 1% low · different play session."
+        ],
+        [
+          "39 → 1.3 ms",
+          "GTX 570 EDRAM transfer time",
+          "46,000 → 6,300 tiles/frame reported · separate sessions."
+        ],
+        [
+          "58.9 FPS",
+          "RX 5700 XT optimized gameplay",
+          "1×, 1 min, 23.9 FPS 1% low · whole session 135.8."
+        ],
+        [
+          "48.4 FPS",
+          "RX 5700 XT 4.5-minute 2× run",
+          "25.7 FPS 1% low · earlier 906cfb4."
+        ],
+        [
+          "947 / 1,233 MB",
+          "Early GTX 570 run memory",
+          "Dec 27 16:58, 16.2 gameplay FPS."
+        ]
+      ],
+      "validation": [
+        "Dec 27 logs/stats/frame CSVs document runs on both physical GPUs · some earlier 388.13 overclocked GTX 570 runs hung. Optimized GTX 570 run lasted 70 s with two 0.36/0.52 s pauses.",
+        "Dec 28 GPU runtime workflow successful after prior failures. Tests are synthetic · no complete game qualification."
+      ],
+      "limitations": "Target RX 5700 XT steady 60 FPS and 1% lows >50 still open. Routes and session lengths differ, so comparisons are exploratory. No measured DX12 FPS in original logs, no validated DX11-over-DX12 speedup claim.",
+      "next": "Qualify repeatable matching gameplay route and frame-time tails, long sessions and legacy stability · evaluate optional upscaling after baseline correctness.",
+      "sources": [
+        {
+          "label": "Results table & raw links",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/blob/main/README.md#direct3d-11-test-results"
+        },
+        {
+          "label": "GTX 570 optimized stats",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/blob/main/docs/results/20261227-2229-dx11.json"
+        },
+        {
+          "label": "GTX 570 baseline stats",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/blob/main/docs/results/20261227-2223-dx11.json"
+        },
+        {
+          "label": "RX 5700 XT optimized stats",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/blob/main/docs/results/20261227-2227-dx11.json"
+        },
+        {
+          "label": "D3D11 backend design",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/blob/main/docs/D3D11_BACKEND.md"
+        }
+      ]
+    },
+    "ScarlettCompat": {
+      "title": "ScarlettCompat",
+      "category": "Platform compatibility",
+      "version": "Research snapshot · November 2026",
+      "stage": "Partial physical / synthetic",
+      "summary": "Windows compatibility research for native x86-64 Xbox Game Core binaries using a PE loader and high-level host runtime services · repository includes only layer source and synthetic tests.",
+      "architecture": [
+        "PE32+ loader / relocations",
+        "HLE registry & shim DLLs",
+        "D3D12 / storage / Win32 services",
+        "Child-process verification"
+      ],
+      "features": [
+        "Native mapped guest image, import interception, Xbox-named shim definitions, `.xbld` stamp validation, isolated guest harness and per-subsystem state.",
+        "D3D12 desktop translation, resource/queue/fence and frame pacing, local XMem/XUser/XGameSave/XPackage services, DirectStorage research, texture layout and shader translation infrastructure.",
+        "Synthetic WinRT lifecycle, software-RT traversal, BCn decoding and fixed-step physics proofs. Upstream assets/code are not included."
+      ],
+      "metrics": [
+        [
+          "12/12",
+          "Initial synthetic subsystems",
+          "RX 5700 XT · 63 imports resolved, 0 failed across 14 modules."
+        ],
+        [
+          "9/9",
+          "WinRT lifecycle proof",
+          "Clean build · all 10 verify runs passed per README."
+        ],
+        [
+          "118/118",
+          "BC1–BC7 decoder comparison",
+          "Independent decoder · BC6H/BC7 physical verification described."
+        ],
+        [
+          "18,317 log lines",
+          "Documented boot #183",
+          "No game frame or menu · diagnostic progress only."
+        ]
+      ],
+      "validation": [
+        "README records multiple independently named synthetic guest proof suites, BC texture decode parity and real RX 5700 XT D3D12 readback tests. Historical boot record reaches pipeline-state territory · intermittent early initialization and missing functions remain.",
+        "No public Actions run or release was returned in the current GitHub snapshot."
+      ],
+      "limitations": "Guest harness success does not establish real-title rendering or playability. Shader corpus translation, real PSO creation, first frame and several platform services remain open. Source-only compatibility research.",
+      "next": "Finish documented shim/graphics contracts, add reproducible synthetic validation and separately qualify actual frame output.",
+      "sources": [
+        {
+          "label": "Architecture, subsystem and boot evidence",
+          "url": "https://github.com/SSTGxf/ScarlettCompat/blob/main/README.md"
+        },
+        {
+          "label": "Detailed architecture",
+          "url": "https://github.com/SSTGxf/ScarlettCompat/blob/main/docs/ARCHITECTURE.md"
+        },
+        {
+          "label": "Status ledger",
+          "url": "https://github.com/SSTGxf/ScarlettCompat/blob/main/docs/STATUS.md"
+        }
+      ]
+    },
+    "Pinyon-FH1Reimagined-DX11-Backend": {
+      "title": "Pinyon · FH1 ReImagined DX11",
+      "category": "Graphics & drivers",
+      "version": "Pinyon Shift 9.5 DX11 v1 · historical",
+      "stage": "Historical physical",
+      "summary": "Direct3D 11 graphics research for Pinyon Shift/ReImagined with GF110-class feature-level 11_0 and constrained VRAM as the optimization target.",
+      "architecture": [
+        "Recompiled guest / command processor",
+        "DX11 EDRAM / shader translation",
+        "Untile, resolve & upload",
+        "Native executor / launcher"
+      ],
+      "features": [
+        "17-file backend port, render-target bands and tiled EDRAM addressing, typed UAV resolves, shader translation and diagnostics, optional launcher adapter selector · targets GTX 570 1.25 GiB.",
+        "Fixed band bitmask, transfer batching, fast untile and persistent diagnostics. Repository documents memexport carrier limitations under FL 11_0 and upstream distinctions."
+      ],
+      "metrics": [
+        [
+          "4,165 frames / 70 s",
+          "Phase 1 gate",
+          "59.98 FPS median cleared frames · not in-world FPS."
+        ],
+        [
+          "4,122 frames / 70 s",
+          "Phase 2 gate",
+          "17,000 texture uploads."
+        ],
+        [
+          "9.0 → 13.8–15.4 FPS",
+          "Historical free-roam optimization",
+          "+53–71% reported · different trial conditions."
+        ],
+        [
+          "75.5 → 37 ms",
+          "Untile spike reduction",
+          "P95 still approx. 232–235 ms."
+        ],
+        [
+          "~10 FPS",
+          "Nov 19 upstream free roam",
+          "Upstream DX11 world-rendering run, 60 FPS title."
+        ]
+      ],
+      "validation": [
+        "Nov 17–19 progress documents build/launch, hardware gates and rendering defects. Later upstream DX11 world rendering noted separately from the earlier local incomplete world.",
+        "Release tag Dx11 exists, published Nov 20 · no current public Actions runs located."
+      ],
+      "limitations": "Historic experimental results do not establish playable sustained FPS, complete rendering parity or active support. Local and upstream builds are distinct · README records end-of-support context.",
+      "next": "Preserve prior regression evidence and clearly identify upstream versions when comparing future rendering work.",
+      "sources": [
+        {
+          "label": "Source status, gates and limitations",
+          "url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend/blob/main/README.md"
+        },
+        {
+          "label": "Hardware constraints",
+          "url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend/blob/main/docs/hardware-constraints.md"
+        },
+        {
+          "label": "Historical release",
+          "url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend/releases/tag/Dx11"
+        }
+      ]
+    },
+    "DX11-Shift-Engine": {
+      "title": "Shift Engine · DX11 research fork",
+      "category": "Graphics & drivers",
+      "version": "Upstream v0.3.0 documentation",
+      "stage": "Upstream evidence",
+      "summary": "Fork of the clean-room Shift Engine native graphics/runtime project, researching Direct3D 11 compatibility alongside the upstream Vulkan and WebGPU paths.",
+      "architecture": [
+        "User-provided disc data",
+        "Native runtime / streaming",
+        "Vulkan, WebGPU · DX11 research",
+        "Platform frontends / profiling"
+      ],
+      "features": [
+        "Upstream C++ renderer and native data/vehicle streaming, carview runtime, physics, audio, benchmark harness, platform setup and packaging · original user disc assets required.",
+        "Repository is described as adding DX11 support · the public README primarily documents upstream Vulkan/WebGPU. The upstream results below are attribution-only."
+      ],
+      "metrics": [
+        [
+          "836.8 FPS",
+          "Upstream RTX 4080 720p",
+          "8-car race, no MSAA, uncapped, v0.3.0 · baseline 119 FPS."
+        ],
+        [
+          "574.0 FPS",
+          "Upstream RTX 4080 1440p",
+          "4× MSAA, baseline 118 FPS."
+        ],
+        [
+          "396.5 FPS",
+          "Upstream M4 Pro 720p",
+          "Free roam, 4× MSAA · comparison display capped."
+        ],
+        [
+          "103.6 FPS",
+          "Upstream Snapdragon 8 Gen 2",
+          "720p smooth-60, 8-car race."
+        ]
+      ],
+      "validation": [
+        "Current repository README includes upstream benchmark tables with hardware and rendering settings · no separate public DX11 fork benchmark or recent Actions run was returned."
+      ],
+      "limitations": "Numbers are upstream project benchmarks, not SSTGxf DX11 measurements. Configurations/caps differ · attribution is maintained. No self-authored DX11 speed claim.",
+      "next": "Document fork-specific backend differences, run matched workloads, and publish validated timing and compatibility evidence.",
+      "sources": [
+        {
+          "label": "Fork README / upstream benchmark table",
+          "url": "https://github.com/SSTGxf/DX11-Shift-Engine/blob/main/README.md"
+        },
+        {
+          "label": "Benchmark procedure",
+          "url": "https://github.com/SSTGxf/DX11-Shift-Engine/blob/main/docs/BENCHMARK.md"
+        },
+        {
+          "label": "Upstream project",
+          "url": "https://github.com/arcanite24/shift-engine"
+        }
+      ]
+    },
+    "Pinyon-NFG": {
+      "title": "Pinyon NFG · neural frame generation",
+      "category": "Graphics & drivers",
+      "version": "v0.2 experimental",
+      "stage": "Partial physical",
+      "summary": "Neural midpoint frame synthesis using RIFE v4.9 via OpenVINO with Intel AI Boost NPU as the target.",
+      "architecture": [
+        "Adjacent source frames",
+        "RIFE/OpenVINO motion estimation",
+        "Tiled or coarse host synthesis",
+        "Offline video / separate live preview"
+      ],
+      "features": [
+        "Hash-verified pretrained model, explicit NPU/CPU/GPU selection without silent CPU fallback, static padded shapes, tiled crop stitching, low-latency coarse motion mask and CPU warping.",
+        "Offline 2× fixed-rate MP4 interpolation and experimental desktop-region capture preview with bounded queue and drop handling. Original simple blend control retained."
+      ],
+      "metrics": [
+        [
+          "640×360",
+          "Physical NPU compilation",
+          "Padded to 640×384 · OpenVINO 2026.5.1."
+        ],
+        [
+          "1280×720",
+          "Full-frame NPU compilation failed",
+          "GridSample insufficient on-chip memory · optional 640×384 tiled crops."
+        ],
+        [
+          "128×64",
+          "Experimental coarse motion input",
+          "CPU full-res synthesis · ghosting observed."
+        ],
+        [
+          "<15 ms",
+          "P95 pipeline goal",
+          "Target only · no verified measurement."
+        ]
+      ],
+      "validation": [
+        "README documents physical NPU compile result and full-frame 720p failure. Source unit tests cover synthetic frame shape, timing stats, output layout and tiled boundaries · no current CI run is published."
+      ],
+      "limitations": "Not integrated into a game swap chain. Video encoding rate is not real-time throughput · tiled seams, ghosting, capture latency, display pacing and full-rate 720p remain unqualified.",
+      "next": "Benchmark NPU/CPU parity and quality at 360p, 540p and tiled 720p, then integrate real renderer frames after measured validation.",
+      "sources": [
+        {
+          "label": "Implementation and NPU result",
+          "url": "https://github.com/SSTGxf/Pinyon-NFG/blob/main/README.md"
+        },
+        {
+          "label": "Benchmark tests",
+          "url": "https://github.com/SSTGxf/Pinyon-NFG/blob/main/test_benchmark.py"
+        },
+        {
+          "label": "Model attribution",
+          "url": "https://github.com/SSTGxf/Pinyon-NFG/blob/main/MODEL.md"
+        }
+      ]
+    },
+    "vodka-legacy-i7-4790-": {
+      "title": "Vodka Legacy · i7-4790 fork",
+      "category": "Platform compatibility",
+      "version": "i7-4790 branch / upstream v0.9.2-a",
+      "stage": "CI / upstream physical",
+      "summary": "Independent legacy compatibility fork that studies CPU command translation and support for older Direct3D 12 GPUs lacking mesh shaders, barycentrics or hardware ray tracing.",
+      "architecture": [
+        "Guest graphics workload",
+        "CPU command-list translators",
+        "Compute mesh emulation / legacy barriers",
+        "Rasterization & host presentation"
+      ],
+      "features": [
+        "Fork-specific i7-4790 work defaults to three list translator threads for four-core/eight-thread CPUs (overridable) · mesh emulation counters normalized across the measured frame window.",
+        "Upstream legacy paths include bounded mesh scratch, wide dispatch, no-mesh compute/raster substitution, missing-barycentric and non-RT compatibility, pipeline prewarming and device-specific diagnostics."
+      ],
+      "metrics": [
+        [
+          "3",
+          "Default translation threads",
+          "i7-4790 branch commit c90661d · four cores/eight threads."
+        ],
+        [
+          "~22 FPS",
+          "Upstream V100 1080p",
+          "Controlled normal-build retest, frame generation off · upstream result."
+        ],
+        [
+          "25/25",
+          "Historical mesh/D3D12 tests",
+          "Upstream v0.8.11 documented · not local hardware evidence."
+        ]
+      ],
+      "validation": [
+        "i7-4790 build workflow passed Dec 26 · current branch c90661d sets thread default and corrects counter normalization. Default README covers upstream v0.9.2-a and its V100 test.",
+        "No matched fork-specific physical i7-4790 FPS result available from public logs reviewed."
+      ],
+      "limitations": "Fork CI is build evidence, not gameplay validation. Upstream V100 benchmarks are credited to upstream. Different GPU/driver behavior and long-session stability remain open.",
+      "next": "Measure thread-count alternatives on actual i7-4790 using matched workload and identical rendering settings, then compare latency, stutter and memory.",
+      "sources": [
+        {
+          "label": "i7-4790 implementation commit",
+          "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/c90661d45810edd286805b4893b9f43107fa5971"
+        },
+        {
+          "label": "Fork build",
+          "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/actions/runs/51870487295"
+        },
+        {
+          "label": "Upstream release documentation",
+          "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/blob/vodka-patch/README.md"
+        },
+        {
+          "label": "Upstream project",
+          "url": "https://github.com/cgz12345/vodka-legacy"
+        }
+      ]
+    },
+    "AMD-Overhaul-Azimuth-": {
+      "title": "Azimuth AMD Overhaul",
+      "category": "Graphics & drivers",
+      "version": "V3 Phase 1 / historical V2 tag",
+      "stage": "Partial physical",
+      "summary": "AMD RDNA-specific drop-in D3D12 proxy research for Azimuth with performance instrumentation and guarded rendering optimization.",
+      "architecture": [
+        "Azimuth runtime",
+        "D3D12 proxy / pass-through",
+        "PSO cache, profiles, instrumentation",
+        "CSV / benchmark gate"
+      ],
+      "features": [
+        "Target Azimuth 1.0.4 and RX 5700 XT. Measurement overlay (FPS, tails, PSO misses, VRAM, barriers, affinity), controlled CSV route, hitch categories and version stamp.",
+        "Phase 1 reflection/mirror profiles, persistent PSO cache, per-GPU settings, fallback to real D3D12 · Phase 0 results limited to launcher menu."
+      ],
+      "metrics": [
+        [
+          "V3.0.0",
+          "Proxy overlay",
+          "Launcher menu demonstrated Oct 30 · no gameplay benchmark."
+        ],
+        [
+          "65+",
+          "Ideas in roadmap backlog",
+          "Research backlog, not implemented feature count."
+        ],
+        [
+          "V2-AMD",
+          "Historical published tag",
+          "V3 tester pack not qualified."
+        ]
+      ],
+      "validation": [
+        "README documents Phase 0 menu instrumentation and Phase 1 built · old release tag AMD exists from Oct 30. No current public Actions runs found."
+      ],
+      "limitations": "AMD only. No driven fixed-route in-game CSV performance result published for V3 · no qualified V3 DLL release. Do not claim FPS gains from menu data.",
+      "next": "Collect matched gameplay route CSVs and qualify 1.0.4 guard, then decide which optimizations meet measurement gates.",
+      "sources": [
+        {
+          "label": "Status and implementation",
+          "url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-/blob/main/README.md"
+        },
+        {
+          "label": "V3 roadmap",
+          "url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-/blob/main/docs/AMD_Patch_V3_Roadmap.md"
+        },
+        {
+          "label": "Historical versions",
+          "url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-/blob/main/docs/OLD_VERSIONS.md"
+        },
+        {
+          "label": "Historical V2 release",
+          "url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-/releases/tag/AMD"
+        }
+      ]
+    },
+    "IOSTaskMan": {
+      "title": "IOSTaskMan",
+      "category": "Developer tools",
+      "version": "v0.4.0 Wi-Fi backend",
+      "stage": "CI only",
+      "summary": "Windows/iPhone telemetry research with an existing Swift companion and an experimental authenticated Wi-Fi developer-service backend.",
+      "architecture": [
+        "iOS telemetry / trusted lockdown",
+        "Wi-Fi JSON or developer tunnel",
+        "Python receiver / monitor CLI",
+        "Task-style controls"
+      ],
+      "features": [
+        "IdleSysMon Swift companion uses Mach CPU/RAM APIs plus battery, storage and network telemetry · Python/Tkinter receiver shows device-wide values.",
+        "New backend uses existing Apple trust records with pymobiledevice3, Wi-Fi discovery, RemoteXPC and DTX Instruments telemetry · no automatic pairing or USB fallback.",
+        "CPU first sample discarded, RAM fields nullable when invalid, bounded stall timeout, process-list export not supported."
+      ],
+      "metrics": [
+        [
+          "2 s",
+          "Companion telemetry interval",
+          "Design, not measured latency."
+        ],
+        [
+          "500 ms",
+          "Example monitor interval",
+          "CLI sample period option, no physical result."
+        ],
+        [
+          "15 s",
+          "Stall timeout",
+          "Guard in v0.4."
+        ]
+      ],
+      "validation": [
+        "Wireless backend CI successful Dec 13. The project’s WIRELESS.md explicitly reports Windows and physical iPhone validation pending."
+      ],
+      "limitations": "No complete physical device verification, no per-app process list, no automatic reconnect for native backend and no published native wireless executable. Existing trust required.",
+      "next": "Validate authorized physical phone over Wi-Fi and developer tunnel, confirm counter accuracy and integrate CLI telemetry with dashboard.",
+      "sources": [
+        {
+          "label": "Wireless implementation and limits",
+          "url": "https://github.com/SSTGxf/IOSTaskMan/blob/main/docs/WIRELESS.md"
+        },
+        {
+          "label": "Physical test guide",
+          "url": "https://github.com/SSTGxf/IOSTaskMan/blob/main/WINDOWS-TEST.md"
+        },
+        {
+          "label": "Wireless CI",
+          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49129051748"
+        }
+      ]
+    },
+    "SplatLauncher": {
+      "title": "SplatLaunch / SplatNative",
+      "category": "Platform compatibility",
+      "version": "Launcher + native Gate 1 research",
+      "stage": "Partial boot / launcher",
+      "summary": "Library browser and save/profile management interface with an experimental title-specific compatibility runtime. Users supply legally obtained files.",
+      "architecture": [
+        "Local title folders",
+        "PySide6 library / profiles / saves",
+        "Configured runtime / SplatNative",
+        "Evidence gates"
+      ],
+      "features": [
+        "Python/PySide6 UI, title ID scanning, per-title executable/folder profiles, save backup/restore, gallery and settings · PyInstaller packaging design.",
+        "Separate native runtime research uses static recompilation and a modern DX12 FL_11_1 target. Gate order covers boot, rendering, save/DLC and launcher integration."
+      ],
+      "metrics": [
+        [
+          "6,858 / 6,858",
+          "Native init checkpoints",
+          "Reached nnMain, then crashed · GetService log absent."
+        ],
+        [
+          "Gate 0",
+          "Audit",
+          "Passed with constraints."
+        ],
+        [
+          "Gate 1",
+          "Native entry",
+          "In progress · no playable build."
+        ]
+      ],
+      "validation": [
+        "README documents boot evidence at ca3e5ec and Gate 1 blocker · no public CI or binary release located."
+      ],
+      "limitations": "Launcher runs configured executable · current native runtime has no title/plaza rendering qualification or playable build. No game files, keys or firmware distributed.",
+      "next": "Pass Gate 1 service initialization, then validate rendering against a baseline and test save/launcher integration.",
+      "sources": [
+        {
+          "label": "Launcher and native status",
+          "url": "https://github.com/SSTGxf/SplatLauncher/blob/main/README.md"
+        },
+        {
+          "label": "Gate 0 audit",
+          "url": "https://github.com/SSTGxf/SplatLauncher/blob/main/docs/native-gate0/README.md"
+        },
+        {
+          "label": "Gate 1 evidence",
+          "url": "https://github.com/SSTGxf/SplatLauncher/blob/main/docs/native-gate1/README.md"
+        }
+      ]
+    },
+    "Architect": {
+      "title": "Architect",
+      "category": "Developer tools",
+      "version": "Planned",
+      "stage": "Planned",
+      "summary": "Placeholder repository for Architect · the public source currently exposes only a planned-status README.",
+      "architecture": [
+        "Planning",
+        "Public design pending",
+        "Implementation pending",
+        "Validation pending"
+      ],
+      "features": [
+        "No implemented architecture, language, build system or feature is documented in the public repository."
+      ],
+      "metrics": [
+        [
+          "0",
+          "Published test results",
+          "No recorded benchmark or CI run."
+        ],
+        [
+          "Planned",
+          "Development stage",
+          "README placeholder."
+        ]
+      ],
+      "validation": [
+        "Default-branch README badge updated Dec 26 · no release or Actions result returned."
+      ],
+      "limitations": "There is insufficient public technical evidence to describe features or performance without speculation.",
+      "next": "Publish a scope, architecture, minimal implementation and reproducible tests.",
+      "sources": [
+        {
+          "label": "Public project placeholder",
+          "url": "https://github.com/SSTGxf/Architect/blob/main/README.md"
+        }
+      ]
+    },
+    "SSTGxf": {
+      "title": "SSTGxf · GitHub profile",
+      "category": "Lab infrastructure",
+      "version": "Public project index",
+      "stage": "Documentation",
+      "summary": "GitHub profile repository that introduces the engineering portfolio and organizes research and software projects by discipline.",
+      "architecture": [
+        "Project metadata",
+        "Profile README",
+        "Repository links",
+        "Public GitHub profile"
+      ],
+      "features": [
+        "Markdown project tables, current research descriptions, links to compute/AI/graphics/dev-tool projects and historical ZERO benchmark summary."
+      ],
+      "metrics": [
+        [
+          "18",
+          "Projects listed in Dec 26 update",
+          "Historical profile commit, includes portfolio entries."
+        ],
+        [
+          "19",
+          "Current public repository inventory",
+          "Current snapshot includes profile and website."
+        ]
+      ],
+      "validation": [
+        "Commit a8aebb1 documents 18 public repositories on Dec 26 · no executable or benchmark suite exists for the profile."
+      ],
+      "limitations": "Documentation project · product performance metrics do not apply.",
+      "next": "Keep descriptions and research links aligned with published repository evidence.",
+      "sources": [
+        {
+          "label": "Profile README",
+          "url": "https://github.com/SSTGxf/SSTGxf/blob/main/README.md"
+        },
+        {
+          "label": "Profile project-table update",
+          "url": "https://github.com/SSTGxf/SSTGxf/commit/a8aebb13a3edfd07743b79f3d768b1fd2ee26aa4"
+        }
+      ]
+    },
+    "SSTGxf.github.io": {
+      "title": "SSTGxf Engineering Lab · Portfolio",
+      "category": "Lab infrastructure",
+      "version": "Technical portfolio v2",
+      "stage": "Published site",
+      "summary": "Static GitHub Pages portfolio spanning GPU engineering, biological intelligence, distributed compute and developer tools, with an evidence-led technical catalog.",
+      "architecture": [
+        "Public GitHub metadata",
+        "Python snapshot refresh",
+        "Static HTML project profiles",
+        "GitHub Pages deployment"
+      ],
+      "features": [
+        "Responsive dark dashboard, searchable repository profiles, technical architecture, version/evidence metrics, and public GitHub CI/release/source links · no client authentication required.",
+        "Scheduled repository metadata refresh uses public-only filtering, local offline rendering fallback and regression checks. Curated test evidence is updated separately and labeled by scope."
+      ],
+      "metrics": [
+        [
+          "19",
+          "Public repositories in initial audit",
+          "Live public inventory snapshot at update time."
+        ],
+        [
+          "2/day",
+          "Scheduled refresh",
+          "Existing GitHub Actions cron · push and manual dispatch also supported."
+        ]
+      ],
+      "validation": [
+        "Latest pre-update Pages build/deployment successful on Dec 29 UTC. Static snapshot regression checks validate rendering and public-only filtering."
+      ],
+      "limitations": "CI status indicates workflow conclusion only. Curated benchmark evidence is a dated snapshot · data is not a live hardware monitoring stream.",
+      "next": "Maintain evidence and links as new tests are published · automatic refresh tracks repository and workflow metadata.",
+      "sources": [
+        {
+          "label": "Portfolio repository",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/tree/main"
+        },
+        {
+          "label": "Live site",
+          "url": "https://sstgxf.github.io/"
+        },
+        {
+          "label": "Pages workflow",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/blob/main/.github/workflows/pages.yml"
+        }
+      ]
+    }
+  }
+}

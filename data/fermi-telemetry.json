@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source": "Operator-provided HWiNFO NVIDIA sensor CSV, test on 2026-12-28 local date. Aggregate only.",
+  "samples": 4294,
+  "duration_seconds": 871.999,
+  "median_sample_interval_seconds": 0.202,
+  "peak_core_mhz": 999.8,
+  "peak_shader_mhz": 1999.7,
+  "high_clock_threshold_mhz": 999,
+  "peak_clock_sample_count": 291,
+  "peak_clock_sampled_seconds_approx": 59.101,
+  "peak_clock_at_least_90_percent_load_samples": 43,
+  "peak_clock_at_least_90_percent_load_seconds_approx": 8.744,
+  "peak_clock_load_max_percent": 100.0,
+  "peak_clock_high_load_reported_core_voltage_median_v": 1.05,
+  "peak_clock_high_load_temperature_c_min": 33.0,
+  "peak_clock_high_load_temperature_c_max": 35.0,
+  "temperature_reported_c_min": 30.0,
+  "temperature_reported_c_max": 38.0,
+  "fan_reported_rpm_median": 4170.0,
+  "peak_clock_intervals_seconds": [
+    [
+      45.485,
+      57.469
+    ],
+    [
+      107.437,
+      119.018
+    ],
+    [
+      169.185,
+      179.95
+    ],
+    [
+      230.129,
+      242.108
+    ],
+    [
+      292.28,
+      303.659
+    ],
+    [
+      352.411,
+      352.608
+    ]
+  ],
+  "longest_contiguous_peak_clock_observed_seconds": 11.984,
+  "final_405_mhz_start_offset_seconds": 412.732,
+  "final_405_mhz_observed_seconds": 459.267,
+  "final_405_mhz_median_load_percent": 78.0,
+  "limitations": [
+    "Relative time and sample-based estimates, not continuous proof of clock residency.",
+    "The operator reported a P3 lockout; the log contains no explicit P-state ID.",
+    "GPU timing and numerical correctness require separate benchmark validation.",
+    "Power sensors are implausible or uncalibrated. No board-power or VRM temperature claim."
+  ]
+}

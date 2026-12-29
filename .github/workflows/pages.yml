@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html _site/
-          cp data/github.json _site/data/
+          cp data/*.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

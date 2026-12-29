@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "github.json"
 INDEX = ROOT / "index.html"
+PROFILES = ROOT / "data" / "projects.json"
 OWNER = "SSTGxf"
 SITE = "SSTGxf.github.io"
 API = "https://api.github.com"
@@ -57,6 +58,42 @@ def refresh() -> dict:
         raise ValueError("Empty or duplicate repository snapshot")
     repos.sort(key=lambda r: r.get("pushed_at") or "", reverse=True)
     activity = []
+    # Latest public workflow and release summaries are independent of curated hardware evidence.
+    for repo in repos:
+        base = f"/repos/{OWNER}/{quote(repo['name'], safe='')}"
+        repo["recent_runs"] = []
+        repo["latest_release"] = None
+        try:
+            runs = get(base + "/actions/runs?per_page=3")
+            if not isinstance(runs, dict) or not isinstance(runs.get("workflow_runs"), list):
+                raise ValueError("Unexpected workflow response")
+            for run in runs["workflow_runs"]:
+                repo["recent_runs"].append({
+                    "name": run.get("name") or "Workflow",
+                    "branch": run.get("head_branch") or "",
+                    "url": run["html_url"],
+                    "conclusion": run.get("conclusion") or run.get("status") or "unknown",
+                    "date": run["created_at"],
+                    "sha": run.get("head_sha"),
+                })
+        except HTTPError as exc:
+            if exc.code not in (404, 409):
+                raise
+        try:
+            releases = get(base + "/releases?per_page=10")
+            if not isinstance(releases, list):
+                raise ValueError("Unexpected releases response")
+            release = next((x for x in releases if not x.get("draft")), None)
+            if release:
+                repo["latest_release"] = {
+                    "name": release.get("name") or release["tag_name"],
+                    "tag": release["tag_name"], "url": release["html_url"],
+                    "date": release.get("published_at"),
+                    "prerelease": bool(release.get("prerelease")),
+                }
+        except HTTPError as exc:
+            if exc.code not in (404, 409):
+                raise
     # Query only public repositories and avoid portfolio auto-refresh commits.
     for repo in repos:
         if repo["name"].lower() == SITE.lower():
@@ -107,6 +144,85 @@ def replace_marker(source, name, value):
     return a + start + value + end + c
 
 
+def profile_data():
+    catalog = json.loads(PROFILES.read_text(encoding="utf-8"))
+    if catalog.get("schema") != 1 or not isinstance(catalog.get("projects"), dict):
+        raise ValueError("Invalid technical profile catalog")
+    return catalog["projects"]
+
+
+def evidence_class(stage):
+    stage = stage.lower()
+    if stage == "planned":
+        return "planned"
+    if stage.startswith(("upstream", "documentation", "ci / upstream")):
+        return "external"
+    if "physical" in stage or "boot" in stage:
+        return "physical"
+    return "software"
+
+
+def source_url(url):
+    # Curated source references are public GitHub links or the public portfolio itself.
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc not in ("github.com", "sstgxf.github.io"):
+        raise ValueError("Invalid public evidence link")
+    return esc(url)
+
+
+def render_profile(repo, p, review_date):
+    name = repo["name"]
+    lang = repo.get("language") or "Repository"
+    summary = p["summary"]
+    category = p["category"]
+    stage = p["stage"]
+    search = " ".join([name, lang, json.dumps(p, ensure_ascii=False)]).lower()
+    stats = "".join(f'<div class="stat-tile"><strong>{esc(v)}</strong><span>{esc(label)}</span></div>' for v,label,_ in p["metrics"][:2])
+    metrics = "".join(f'<tr><td>{esc(v)}</td><td><strong>{esc(label)}</strong><br>{esc(scope)}</td></tr>' for v,label,scope in p["metrics"])
+    architecture = "".join(f'<div class="node">{esc(x)}</div>' for x in p["architecture"])
+    features = "".join(f'<li>{esc(x)}</li>' for x in p["features"])
+    validation = "".join(f'<li>{esc(x)}</li>' for x in p["validation"])
+    links = "".join(f'<a href="{source_url(x["url"])}">{esc(x["label"])} ↗</a>' for x in p["sources"])
+    release = repo.get("latest_release")
+    release_html = (f'<p class="small"><strong>Published release:</strong> <a href="{valid_url(release["url"])}">{esc(release["name"])} ↗</a> · {esc((release.get("date") or "")[:10])}{" · prerelease" if release.get("prerelease") else ""}</p>'
+                    if release else '<p class="small">No public GitHub Release in snapshot.</p>')
+    runs = []
+    for run in repo.get("recent_runs", []):
+        outcome = run["conclusion"]
+        state = outcome if outcome in ("success","failure","cancelled") else "other"
+        runs.append(f'<li><span><a href="{valid_url(run["url"])}">{esc(run["name"])} ↗</a><br><span class="status">{esc(run["branch"])} · {esc(run["date"][:10])} UTC</span></span><span class="run-outcome {state}">{esc(outcome.upper())}</span></li>')
+    runs_html = '<ul class="run-list">' + "".join(runs) + '</ul>' if runs else '<p class="small">No public workflow runs in the snapshot.</p>'
+    return (
+        f'<article class="card catalog-card" id="project-{esc(name.lower())}" style="--accent:#6aa8ff" data-category="{esc(category)}" data-search="{esc(search)}">'
+        f'<div class="dossier-top"><div><div class="eyebrow">{esc(category)} · {esc(lang)}</div><h3>{esc(p["title"])}</h3></div><span class="evidence-chip {evidence_class(stage)}">{esc(stage)}</span></div>'
+        f'<div class="dossier-version">{esc(p["version"])}</div><p class="summary">{esc(summary)}</p><div class="dossier-stats">{stats}</div>'
+        f'<details><summary>Technical architecture, tests &amp; evidence</summary>'
+        f'<div class="architecture"><h4>System architecture</h4><div class="pipeline">{architecture}</div></div>'
+        f'<h4>Technical implementation</h4><ul>{features}</ul>'
+        f'<h4>Performance &amp; engineering metrics</h4><div class="table-wrap"><table><thead><tr><th scope="col">Result</th><th scope="col">Workload &amp; scope</th></tr></thead><tbody>{metrics}</tbody></table></div>'
+        f'<h4>Validation record</h4><ul>{validation}</ul>'
+        f'<h4>Latest repository workflows &amp; release</h4><div class="test-meta">{release_html}{runs_html}</div>'
+        f'<h4>Known limitations</h4><div class="limits">{esc(p["limitations"])}</div>'
+        f'<h4>Next milestone</h4><p class="next">{esc(p["next"])}</p>'
+        f'<h4>Supporting evidence</h4><p class="status">Technical review: {esc(review_date)}. GitHub workflow data refreshed independently.</p><div class="source-links">{links}</div></details>'
+        f'<div class="cardfoot"><span class="status">★ {int(repo["stargazers_count"])} · Forks {int(repo["forks_count"])}</span><a href="{valid_url(repo["html_url"])}">Source repository ↗</a></div></article>'
+    )
+
+
+def fallback_profile(repo):
+    name = repo["name"]
+    return {"title": name, "category": "Lab infrastructure", "version": "Review pending", "stage": "Planned",
+            "summary": repo.get("description") or "Public repository discovered by the automatic inventory.",
+            "architecture": ["Source available", "Technical review pending"],
+            "features": ["A technical profile has not yet been reviewed."],
+            "metrics": [["—","Published test evidence","No curated result available."]],
+            "validation": ["Check current public workflow metadata below."],
+            "limitations": "No performance or implementation claims until reviewed.",
+            "next": "Review repository source and add evidence.",
+            "sources": [{"label": "Public source", "url": repo["html_url"]}]}
+
+
 def render(source: str, data: dict) -> str:
     repos = data["repos"]
     if data["schema"] != 1 or not repos or any(r["visibility"] != "public" for r in repos):
@@ -116,16 +232,12 @@ def render(source: str, data: dict) -> str:
     source = replace_marker(source, "count", str(len(repos)))
     source = replace_marker(source, "catalog-status", f"{len(repos)} public repositories · Updated {date}")
     source = replace_marker(source, "activity-status", f"Public default-branch commits · Updated {date}")
+    profiles = profile_data()
+    review_date = json.loads(PROFILES.read_text(encoding="utf-8"))["review_date"]
     cards = []
     for repo in repos:
-        name, desc, language = repo["name"], repo.get("description") or "Open-source repository", repo.get("language") or "Repository"
-        search = " ".join((name, desc, language)).lower()
-        cards.append(
-            f'<article class="card catalog-card" style="--accent:#6aa8ff" data-search="{esc(search)}">'
-            f'<div class="eyebrow">{esc(language)}</div><h3>{esc(name)}</h3><p>{esc(desc)}</p>'
-            f'<p class="status">★ {int(repo["stargazers_count"])} · Forks {int(repo["forks_count"])}</p>'
-            f'<a class="cardfoot" href="{valid_url(repo["html_url"])}">View repository ↗</a></article>'
-        )
+        p = profiles.get(repo["name"]) or fallback_profile(repo)
+        cards.append(render_profile(repo, p, review_date))
     source = replace_marker(source, "catalog", "\n" + "\n".join(cards) + "\n")
     for name in re.findall(r"<!-- snapshot:stats:([^:]+):start -->", source):
         repo = by_name.get(name.lower())
