@@ -1,46 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T12:45:44Z",
+  "generated_at": "2026-12-29T22:16:01Z",
   "repos": [
-    {
-      "name": "SSTGxf.github.io",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-29T02:36:50Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52523431373",
-          "conclusion": "in_progress",
-          "date": "2026-12-29T12:45:14Z",
-          "sha": "3a1c4d92756ba85b3ffe528b88b7faacf543a38e"
-        },
-        {
-          "name": "pages build and deployment",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52434420992",
-          "conclusion": "success",
-          "date": "2026-12-29T02:36:51Z",
-          "sha": "3a1c4d92756ba85b3ffe528b88b7faacf543a38e"
-        },
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52434361322",
-          "conclusion": "success",
-          "date": "2026-12-29T02:36:22Z",
-          "sha": "0d0e93f6a587d518c70df3aace9d3418e831a24d"
-        }
-      ],
-      "latest_release": null
-    },
     {
       "name": "BioCompute-RDNA",
       "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
@@ -49,33 +10,117 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-28T08:44:55Z",
-      "pushed_at": "2026-12-29T00:58:00Z",
+      "pushed_at": "2026-12-29T22:14:19Z",
       "default_branch": "main",
       "visibility": "public",
       "recent_runs": [
         {
-          "name": "BioCompute Vulkan CI",
-          "branch": "dx11-fermi-v0.1",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52421179422",
+          "name": "BioCompute Control Center Windows",
+          "branch": "bionic/phoenix42-batch-headroom",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300935",
           "conclusion": "success",
-          "date": "2026-12-29T00:58:05Z",
-          "sha": "cfcea1a07956acd79d9e515071f8789f3e24699c"
+          "date": "2026-12-29T22:14:22Z",
+          "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
         },
         {
           "name": "BioCompute Vulkan CI",
-          "branch": "dx11-fermi-v0.1",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52421174035",
-          "conclusion": "success",
-          "date": "2026-12-29T00:58:02Z",
-          "sha": "cfcea1a07956acd79d9e515071f8789f3e24699c"
+          "branch": "bionic/phoenix42-batch-headroom",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300882",
+          "conclusion": "in_progress",
+          "date": "2026-12-29T22:14:22Z",
+          "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
         },
         {
           "name": "BioCompute Windows hardware-test package",
-          "branch": "dx11-fermi-v0.1",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52421173984",
+          "branch": "bionic/phoenix42-batch-headroom",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300861",
+          "conclusion": "in_progress",
+          "date": "2026-12-29T22:14:22Z",
+          "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Skate-2-Discord-Rich-Presence",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-29T18:09:10Z",
+      "pushed_at": "2026-12-29T17:15:53Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Windows x64",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence/actions/runs/52572715427",
           "conclusion": "success",
-          "date": "2026-12-29T00:58:02Z",
-          "sha": "cfcea1a07956acd79d9e515071f8789f3e24699c"
+          "date": "2026-12-29T17:15:56Z",
+          "sha": "3ad449242f3dd1b1dfdf33df52a9dadad9bcdafa"
+        },
+        {
+          "name": "Windows x64",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence/actions/runs/52572262438",
+          "conclusion": "success",
+          "date": "2026-12-29T17:13:31Z",
+          "sha": "b807be9ca7159cfdbb3dabeec53aa113d497000b"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Viscera-",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Viscera-",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-29T15:26:04Z",
+      "pushed_at": "2026-12-29T15:27:01Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2026-12-29T12:45:45Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52625488871",
+          "conclusion": "in_progress",
+          "date": "2026-12-29T22:15:31Z",
+          "sha": "bb24c18afd0bd30e7aa657f6dd52fb9856baf8d3"
+        },
+        {
+          "name": "pages build and deployment",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52523525515",
+          "conclusion": "success",
+          "date": "2026-12-29T12:45:47Z",
+          "sha": "bb24c18afd0bd30e7aa657f6dd52fb9856baf8d3"
+        },
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52523431373",
+          "conclusion": "success",
+          "date": "2026-12-29T12:45:14Z",
+          "sha": "3a1c4d92756ba85b3ffe528b88b7faacf543a38e"
         }
       ],
       "latest_release": null
@@ -574,6 +619,20 @@
   ],
   "activity": [
     {
+      "repo": "Skate-2-Discord-Rich-Presence",
+      "sha": "3ad4492",
+      "url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence/commit/3ad449242f3dd1b1dfdf33df52a9dadad9bcdafa",
+      "date": "2026-12-29T17:15:53Z",
+      "message": "Record live DX11 profile verification and remaining acceptance tests"
+    },
+    {
+      "repo": "Viscera-",
+      "sha": "c404046",
+      "url": "https://github.com/SSTGxf/Viscera-/commit/c4040466fe877cc133e1228541c227106e0b97dd",
+      "date": "2026-12-29T15:27:01Z",
+      "message": "chore: establish project planning and contribution structure"
+    },
+    {
       "repo": "BioLLM",
       "sha": "da9a56c",
       "url": "https://github.com/SSTGxf/BioLLM/commit/da9a56c5cbb34fc5cb1acd809df300e4d4d44590",
@@ -614,20 +673,6 @@
       "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/0120be5a66fc0b429e59651724d34a106acbb146",
       "date": "2026-12-26T17:32:08Z",
       "message": "Update README.md"
-    },
-    {
-      "repo": "Zero",
-      "sha": "179d091",
-      "url": "https://github.com/SSTGxf/Zero/commit/179d091cda41401d66ff61f78937848a7e50acd0",
-      "date": "2026-12-26T17:31:14Z",
-      "message": "docs: add centered project badges to README"
-    },
-    {
-      "repo": "SplitFrame-",
-      "sha": "35a08fa",
-      "url": "https://github.com/SSTGxf/SplitFrame-/commit/35a08fa9fc597f62e67ec3dbf52c60fe3d96b224",
-      "date": "2026-12-26T17:31:09Z",
-      "message": "docs: add centered project badges to README"
     }
   ]
 }
