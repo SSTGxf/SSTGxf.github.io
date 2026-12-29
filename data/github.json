@@ -1,19 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T13:21:01Z",
+  "generated_at": "2026-12-29T00:39:28Z",
   "repos": [
-    {
-      "name": "BioLLM",
-      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
-      "html_url": "https://github.com/SSTGxf/BioLLM",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-10T20:43:28Z",
-      "pushed_at": "2026-12-28T09:49:54Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
     {
       "name": "BioCompute-RDNA",
       "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
@@ -22,7 +10,31 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-28T08:44:55Z",
-      "pushed_at": "2026-12-28T09:41:30Z",
+      "pushed_at": "2026-12-28T23:54:44Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "BioLLM",
+      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
+      "html_url": "https://github.com/SSTGxf/BioLLM",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-10T20:43:28Z",
+      "pushed_at": "2026-12-28T20:03:07Z",
+      "default_branch": "main",
+      "visibility": "public"
+    },
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2026-12-28T13:21:02Z",
       "default_branch": "main",
       "visibility": "public"
     },
@@ -35,18 +47,6 @@
       "forks_count": 0,
       "updated_at": "2026-12-28T07:06:10Z",
       "pushed_at": "2026-12-28T07:21:30Z",
-      "default_branch": "main",
-      "visibility": "public"
-    },
-    {
-      "name": "SSTGxf.github.io",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-27T20:44:57Z",
       "default_branch": "main",
       "visibility": "public"
     },
