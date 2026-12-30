@@ -1,15 +1,132 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T22:16:01Z",
+  "generated_at": "2026-12-30T11:59:01Z",
   "repos": [
+    {
+      "name": "Skate-2-DX11-Backend-",
+      "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
+      "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-28T07:06:10Z",
+      "pushed_at": "2026-12-30T06:16:36Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "GPU runtime",
+          "branch": "d3d11-output-fps-limiter",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52693297076",
+          "conclusion": "success",
+          "date": "2026-12-30T06:16:39Z",
+          "sha": "dabde17817dcc5c67724b1c3aaedb1ac63417b6d"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "d3d11-native-fps-limiter",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52693058838",
+          "conclusion": "success",
+          "date": "2026-12-30T06:14:57Z",
+          "sha": "eef1a995087b0756aa69c31652cb11441f726bf7"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52247091743",
+          "conclusion": "success",
+          "date": "2026-12-28T07:21:32Z",
+          "sha": "149f68f95e87e00a5ce4fdf7517587a8b8075ca5"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Project-Session",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Project-Session",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-30T02:50:36Z",
+      "pushed_at": "2026-12-30T04:05:48Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Windows game diagnostics",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52676169231",
+          "conclusion": "success",
+          "date": "2026-12-30T04:05:50Z",
+          "sha": "49b79c0385116ea97ae0ee0bb4510e6e60f2fe39"
+        },
+        {
+          "name": "Session loopback",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52676169137",
+          "conclusion": "success",
+          "date": "2026-12-30T04:05:50Z",
+          "sha": "49b79c0385116ea97ae0ee0bb4510e6e60f2fe39"
+        },
+        {
+          "name": "Windows game diagnostics",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52674461490",
+          "conclusion": "failure",
+          "date": "2026-12-30T03:52:43Z",
+          "sha": "c8153211fe95687905e65c04a0e49472d17826e2"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2026-12-29T22:16:02Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52745192266",
+          "conclusion": "in_progress",
+          "date": "2026-12-30T11:58:26Z",
+          "sha": "b1af95d350e258cdac8c002673475092490ba0bb"
+        },
+        {
+          "name": "pages build and deployment",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52625578434",
+          "conclusion": "success",
+          "date": "2026-12-29T22:16:03Z",
+          "sha": "b1af95d350e258cdac8c002673475092490ba0bb"
+        },
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52625488871",
+          "conclusion": "success",
+          "date": "2026-12-29T22:15:31Z",
+          "sha": "bb24c18afd0bd30e7aa657f6dd52fb9856baf8d3"
+        }
+      ],
+      "latest_release": null
+    },
     {
       "name": "BioCompute-RDNA",
       "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
       "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
       "language": "Python",
-      "stargazers_count": 0,
+      "stargazers_count": 1,
       "forks_count": 0,
-      "updated_at": "2026-12-28T08:44:55Z",
+      "updated_at": "2026-12-30T05:51:36Z",
       "pushed_at": "2026-12-29T22:14:19Z",
       "default_branch": "main",
       "visibility": "public",
@@ -26,7 +143,7 @@
           "name": "BioCompute Vulkan CI",
           "branch": "bionic/phoenix42-batch-headroom",
           "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300882",
-          "conclusion": "in_progress",
+          "conclusion": "success",
           "date": "2026-12-29T22:14:22Z",
           "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
         },
@@ -34,7 +151,7 @@
           "name": "BioCompute Windows hardware-test package",
           "branch": "bionic/phoenix42-batch-headroom",
           "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300861",
-          "conclusion": "in_progress",
+          "conclusion": "success",
           "date": "2026-12-29T22:14:22Z",
           "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
         }
@@ -87,45 +204,6 @@
       "latest_release": null
     },
     {
-      "name": "SSTGxf.github.io",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-29T12:45:45Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52625488871",
-          "conclusion": "in_progress",
-          "date": "2026-12-29T22:15:31Z",
-          "sha": "bb24c18afd0bd30e7aa657f6dd52fb9856baf8d3"
-        },
-        {
-          "name": "pages build and deployment",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52523525515",
-          "conclusion": "success",
-          "date": "2026-12-29T12:45:47Z",
-          "sha": "bb24c18afd0bd30e7aa657f6dd52fb9856baf8d3"
-        },
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52523431373",
-          "conclusion": "success",
-          "date": "2026-12-29T12:45:14Z",
-          "sha": "3a1c4d92756ba85b3ffe528b88b7faacf543a38e"
-        }
-      ],
-      "latest_release": null
-    },
-    {
       "name": "BioLLM",
       "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
       "html_url": "https://github.com/SSTGxf/BioLLM",
@@ -169,45 +247,6 @@
         "date": "2026-12-27T09:55:53Z",
         "prerelease": true
       }
-    },
-    {
-      "name": "Skate-2-DX11-Backend-",
-      "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
-      "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
-      "language": "C",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-28T07:06:10Z",
-      "pushed_at": "2026-12-28T07:21:30Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52247091743",
-          "conclusion": "success",
-          "date": "2026-12-28T07:21:32Z",
-          "sha": "149f68f95e87e00a5ce4fdf7517587a8b8075ca5"
-        },
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52241749804",
-          "conclusion": "failure",
-          "date": "2026-12-28T06:43:32Z",
-          "sha": "7a282538e8708329aa89d57eb7fc0a92267d4dcb"
-        },
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52236668755",
-          "conclusion": "failure",
-          "date": "2026-12-28T06:06:07Z",
-          "sha": "22d84f6d8f00ecc6d346d1c046bd2600791de517"
-        }
-      ],
-      "latest_release": null
     },
     {
       "name": "Trinity-Network",
@@ -619,6 +658,13 @@
   ],
   "activity": [
     {
+      "repo": "Project-Session",
+      "sha": "49b79c0",
+      "url": "https://github.com/SSTGxf/Project-Session/commit/49b79c0385116ea97ae0ee0bb4510e6e60f2fe39",
+      "date": "2026-12-30T04:05:47Z",
+      "message": "Check GPU export compatibility against actual FSR imports of the staged runtime"
+    },
+    {
       "repo": "Skate-2-Discord-Rich-Presence",
       "sha": "3ad4492",
       "url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence/commit/3ad449242f3dd1b1dfdf33df52a9dadad9bcdafa",
@@ -666,13 +712,6 @@
       "url": "https://github.com/SSTGxf/SSTGxf/commit/a8aebb13a3edfd07743b79f3d768b1fd2ee26aa4",
       "date": "2026-12-26T17:33:30Z",
       "message": "Describe all 18 public repositories in the profile project tables"
-    },
-    {
-      "repo": "vodka-legacy-i7-4790-",
-      "sha": "0120be5",
-      "url": "https://github.com/SSTGxf/vodka-legacy-i7-4790-/commit/0120be5a66fc0b429e59651724d34a106acbb146",
-      "date": "2026-12-26T17:32:08Z",
-      "message": "Update README.md"
     }
   ]
 }
