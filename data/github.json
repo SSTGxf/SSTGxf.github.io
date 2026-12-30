@@ -1,7 +1,46 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T11:59:01Z",
+  "generated_at": "2026-12-30T22:13:09Z",
   "repos": [
+    {
+      "name": "BioCompute-RDNA",
+      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
+      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-30T05:51:36Z",
+      "pushed_at": "2026-12-30T18:07:49Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Runner scheduling diagnostic",
+          "branch": "ci-runner-diagnostic-20261230",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52809559313",
+          "conclusion": "success",
+          "date": "2026-12-30T18:07:51Z",
+          "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
+        },
+        {
+          "name": "BioCompute Vulkan CI",
+          "branch": "ci-runner-diagnostic-20261230",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52809559168",
+          "conclusion": "success",
+          "date": "2026-12-30T18:07:51Z",
+          "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
+        },
+        {
+          "name": "BioCompute Windows hardware-test package",
+          "branch": "ci-runner-diagnostic-20261230",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52809559156",
+          "conclusion": "success",
+          "date": "2026-12-30T18:07:51Z",
+          "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
+        }
+      ],
+      "latest_release": null
+    },
     {
       "name": "Skate-2-DX11-Backend-",
       "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
@@ -10,10 +49,26 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-28T07:06:10Z",
-      "pushed_at": "2026-12-30T06:16:36Z",
+      "pushed_at": "2026-12-30T17:06:45Z",
       "default_branch": "main",
       "visibility": "public",
       "recent_runs": [
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52798722199",
+          "conclusion": "success",
+          "date": "2026-12-30T17:06:48Z",
+          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "d3d11-momentum-rdna2-gf110",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52795199620",
+          "conclusion": "queued",
+          "date": "2026-12-30T16:47:17Z",
+          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
+        },
         {
           "name": "GPU runtime",
           "branch": "d3d11-output-fps-limiter",
@@ -21,22 +76,45 @@
           "conclusion": "success",
           "date": "2026-12-30T06:16:39Z",
           "sha": "dabde17817dcc5c67724b1c3aaedb1ac63417b6d"
-        },
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2026-12-30T11:59:02Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
         {
-          "name": "GPU runtime",
-          "branch": "d3d11-native-fps-limiter",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52693058838",
-          "conclusion": "success",
-          "date": "2026-12-30T06:14:57Z",
-          "sha": "eef1a995087b0756aa69c31652cb11441f726bf7"
-        },
-        {
-          "name": "GPU runtime",
+          "name": "Refresh and deploy portfolio",
           "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52247091743",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52850627085",
+          "conclusion": "in_progress",
+          "date": "2026-12-30T22:12:38Z",
+          "sha": "9582bee768df13cdab211259f7552c0aaf37f978"
+        },
+        {
+          "name": "pages build and deployment",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52745284390",
           "conclusion": "success",
-          "date": "2026-12-28T07:21:32Z",
-          "sha": "149f68f95e87e00a5ce4fdf7517587a8b8075ca5"
+          "date": "2026-12-30T11:59:04Z",
+          "sha": "9582bee768df13cdab211259f7552c0aaf37f978"
+        },
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52745192266",
+          "conclusion": "success",
+          "date": "2026-12-30T11:58:26Z",
+          "sha": "b1af95d350e258cdac8c002673475092490ba0bb"
         }
       ],
       "latest_release": null
@@ -76,84 +154,6 @@
           "conclusion": "failure",
           "date": "2026-12-30T03:52:43Z",
           "sha": "c8153211fe95687905e65c04a0e49472d17826e2"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "SSTGxf.github.io",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-29T22:16:02Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52745192266",
-          "conclusion": "in_progress",
-          "date": "2026-12-30T11:58:26Z",
-          "sha": "b1af95d350e258cdac8c002673475092490ba0bb"
-        },
-        {
-          "name": "pages build and deployment",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52625578434",
-          "conclusion": "success",
-          "date": "2026-12-29T22:16:03Z",
-          "sha": "b1af95d350e258cdac8c002673475092490ba0bb"
-        },
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52625488871",
-          "conclusion": "success",
-          "date": "2026-12-29T22:15:31Z",
-          "sha": "bb24c18afd0bd30e7aa657f6dd52fb9856baf8d3"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "BioCompute-RDNA",
-      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
-      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
-      "language": "Python",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-12-30T05:51:36Z",
-      "pushed_at": "2026-12-29T22:14:19Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "BioCompute Control Center Windows",
-          "branch": "bionic/phoenix42-batch-headroom",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300935",
-          "conclusion": "success",
-          "date": "2026-12-29T22:14:22Z",
-          "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
-        },
-        {
-          "name": "BioCompute Vulkan CI",
-          "branch": "bionic/phoenix42-batch-headroom",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300882",
-          "conclusion": "success",
-          "date": "2026-12-29T22:14:22Z",
-          "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
-        },
-        {
-          "name": "BioCompute Windows hardware-test package",
-          "branch": "bionic/phoenix42-batch-headroom",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52625300861",
-          "conclusion": "success",
-          "date": "2026-12-29T22:14:22Z",
-          "sha": "1e03d83c895ea1efa87553c68a97a0d955e1f7e8"
         }
       ],
       "latest_release": null
@@ -658,6 +658,13 @@
   ],
   "activity": [
     {
+      "repo": "Skate-2-DX11-Backend-",
+      "sha": "44d149b",
+      "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/commit/44d149b40fe1b952416367e539289c0b5954198e",
+      "date": "2026-12-30T16:47:11Z",
+      "message": "Momentum: add opt-in GF110 and RDNA2 DX11 tuning policies"
+    },
+    {
       "repo": "Project-Session",
       "sha": "49b79c0",
       "url": "https://github.com/SSTGxf/Project-Session/commit/49b79c0385116ea97ae0ee0bb4510e6e60f2fe39",
@@ -691,13 +698,6 @@
       "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/8f46e7a6babd971159f0e976f88d0afae6e58503",
       "date": "2026-12-28T09:41:30Z",
       "message": "Refresh README for Phoenix and physical Apex 4.1 RDNA2 validation"
-    },
-    {
-      "repo": "Skate-2-DX11-Backend-",
-      "sha": "149f68f",
-      "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/commit/149f68f95e87e00a5ce4fdf7517587a8b8075ca5",
-      "date": "2026-12-28T07:21:28Z",
-      "message": "Ignore a harmless debug layer message that a split log had hidden"
     },
     {
       "repo": "Trinity-Network",
