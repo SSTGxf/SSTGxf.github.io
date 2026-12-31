@@ -1,7 +1,124 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T22:13:09Z",
+  "generated_at": "2026-12-31T12:28:32Z",
   "repos": [
+    {
+      "name": "Project-Session",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Project-Session",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-30T02:50:36Z",
+      "pushed_at": "2026-12-31T06:16:25Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Windows game diagnostics",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52676169231",
+          "conclusion": "success",
+          "date": "2026-12-30T04:05:50Z",
+          "sha": "49b79c0385116ea97ae0ee0bb4510e6e60f2fe39"
+        },
+        {
+          "name": "Session loopback",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52676169137",
+          "conclusion": "success",
+          "date": "2026-12-30T04:05:50Z",
+          "sha": "49b79c0385116ea97ae0ee0bb4510e6e60f2fe39"
+        },
+        {
+          "name": "Windows game diagnostics",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52674461490",
+          "conclusion": "failure",
+          "date": "2026-12-30T03:52:43Z",
+          "sha": "c8153211fe95687905e65c04a0e49472d17826e2"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Skate-2-DX11-Backend-",
+      "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
+      "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-28T07:06:10Z",
+      "pushed_at": "2026-12-31T00:46:53Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52873264920",
+          "conclusion": "success",
+          "date": "2026-12-31T00:46:55Z",
+          "sha": "7db83ef9f3fce0c05cb25bc85b9febbd311f0e19"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52870235698",
+          "conclusion": "cancelled",
+          "date": "2026-12-31T00:25:37Z",
+          "sha": "2630742f33cb17855ee4224135f2fc6973b8bbf3"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52798722199",
+          "conclusion": "success",
+          "date": "2026-12-30T17:06:48Z",
+          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2026-12-30T22:13:10Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52964596138",
+          "conclusion": "in_progress",
+          "date": "2026-12-31T12:28:01Z",
+          "sha": "1efdf8ad51f55fe123ef7d3d4b4815499abcf4b3"
+        },
+        {
+          "name": "pages build and deployment",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52850714113",
+          "conclusion": "success",
+          "date": "2026-12-30T22:13:11Z",
+          "sha": "1efdf8ad51f55fe123ef7d3d4b4815499abcf4b3"
+        },
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52850627085",
+          "conclusion": "success",
+          "date": "2026-12-30T22:12:38Z",
+          "sha": "9582bee768df13cdab211259f7552c0aaf37f978"
+        }
+      ],
+      "latest_release": null
+    },
     {
       "name": "BioCompute-RDNA",
       "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
@@ -37,123 +154,6 @@
           "conclusion": "success",
           "date": "2026-12-30T18:07:51Z",
           "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "Skate-2-DX11-Backend-",
-      "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
-      "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
-      "language": "C",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-28T07:06:10Z",
-      "pushed_at": "2026-12-30T17:06:45Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52798722199",
-          "conclusion": "success",
-          "date": "2026-12-30T17:06:48Z",
-          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
-        },
-        {
-          "name": "GPU runtime",
-          "branch": "d3d11-momentum-rdna2-gf110",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52795199620",
-          "conclusion": "queued",
-          "date": "2026-12-30T16:47:17Z",
-          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
-        },
-        {
-          "name": "GPU runtime",
-          "branch": "d3d11-output-fps-limiter",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52693297076",
-          "conclusion": "success",
-          "date": "2026-12-30T06:16:39Z",
-          "sha": "dabde17817dcc5c67724b1c3aaedb1ac63417b6d"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "SSTGxf.github.io",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-30T11:59:02Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52850627085",
-          "conclusion": "in_progress",
-          "date": "2026-12-30T22:12:38Z",
-          "sha": "9582bee768df13cdab211259f7552c0aaf37f978"
-        },
-        {
-          "name": "pages build and deployment",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52745284390",
-          "conclusion": "success",
-          "date": "2026-12-30T11:59:04Z",
-          "sha": "9582bee768df13cdab211259f7552c0aaf37f978"
-        },
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52745192266",
-          "conclusion": "success",
-          "date": "2026-12-30T11:58:26Z",
-          "sha": "b1af95d350e258cdac8c002673475092490ba0bb"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "Project-Session",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/Project-Session",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-30T02:50:36Z",
-      "pushed_at": "2026-12-30T04:05:48Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Windows game diagnostics",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52676169231",
-          "conclusion": "success",
-          "date": "2026-12-30T04:05:50Z",
-          "sha": "49b79c0385116ea97ae0ee0bb4510e6e60f2fe39"
-        },
-        {
-          "name": "Session loopback",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52676169137",
-          "conclusion": "success",
-          "date": "2026-12-30T04:05:50Z",
-          "sha": "49b79c0385116ea97ae0ee0bb4510e6e60f2fe39"
-        },
-        {
-          "name": "Windows game diagnostics",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Project-Session/actions/runs/52674461490",
-          "conclusion": "failure",
-          "date": "2026-12-30T03:52:43Z",
-          "sha": "c8153211fe95687905e65c04a0e49472d17826e2"
         }
       ],
       "latest_release": null
@@ -659,10 +659,10 @@
   "activity": [
     {
       "repo": "Skate-2-DX11-Backend-",
-      "sha": "44d149b",
-      "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/commit/44d149b40fe1b952416367e539289c0b5954198e",
-      "date": "2026-12-30T16:47:11Z",
-      "message": "Momentum: add opt-in GF110 and RDNA2 DX11 tuning policies"
+      "sha": "7db83ef",
+      "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/commit/7db83ef9f3fce0c05cb25bc85b9febbd311f0e19",
+      "date": "2026-12-31T00:46:52Z",
+      "message": "Momentum V2.1: add opt-in Overdrive Residency, bounded uploads and output pacing"
     },
     {
       "repo": "Project-Session",
