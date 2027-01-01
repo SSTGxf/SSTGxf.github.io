@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis-2027.invalid/div7/hardware.schema.json",
+  "title": "hardware",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "enum": [
+        "cpu",
+        "gpu",
+        "npu",
+        "memory",
+        "storage",
+        "network",
+        "system",
+        "simulated"
+      ]
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "memory_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "compute_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "driver_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "firmware_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "power_limit_w": {
+      "type": "number",
+      "minimum": 0
+    },
+    "physical": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "created_at",
+    "kind",
+    "vendor",
+    "model",
+    "physical"
+  ]
+}
