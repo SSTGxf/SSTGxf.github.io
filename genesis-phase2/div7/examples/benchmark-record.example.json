@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "id": "bmr.example-1",
+  "created_at": "2027-01-01T00:00:00Z",
+  "benchmark_id": "bm.example-throughput",
+  "candidate_id": "cand.example-1",
+  "hardware_ids": [
+    "hw.example-gpu"
+  ],
+  "source": "synthetic",
+  "started_at": "2027-01-01T00:01:00Z",
+  "finished_at": "2027-01-01T00:02:00Z",
+  "repetitions_completed": 5,
+  "samples": {
+    "throughput": [
+      100.0,
+      102.0,
+      101.0,
+      103.0,
+      102.0
+    ]
+  },
+  "summary": {
+    "throughput": {
+      "mean": 101.6,
+      "median": 102.0,
+      "min": 100.0,
+      "max": 103.0
+    }
+  },
+  "environment": {
+    "os": "example-os",
+    "driver_version": "1.2.3"
+  },
+  "artifact_id": "art.example-log",
+  "author": "example-author",
+  "asserted_classification": "physical-validated"
+}

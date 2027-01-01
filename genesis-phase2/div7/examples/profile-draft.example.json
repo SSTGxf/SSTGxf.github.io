@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "id": "profile.local-draft",
+  "created_at": "2027-01-01T00:00:00Z",
+  "display_name": "Local Draft",
+  "headline": "Draft headline, not for publication",
+  "summary": "Local only profile draft with placeholder text. Replace locally, do not publish from this file.",
+  "project_ids": [
+    "proj.example"
+  ],
+  "visibility": "private-local",
+  "publishable": false
+}

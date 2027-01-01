@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "id": "bm.example-throughput",
+  "created_at": "2027-01-01T00:00:00Z",
+  "name": "Example throughput",
+  "workload_id": "wl.example-compute",
+  "hardware_ids": [
+    "hw.example-gpu"
+  ],
+  "metrics": [
+    {
+      "name": "throughput",
+      "unit": "items/s",
+      "direction": "higher-better"
+    }
+  ],
+  "repetitions": 5,
+  "warmup_repetitions": 1,
+  "methodology": "Synthetic example only. Five timed repetitions after one warmup, raw samples retained."
+}

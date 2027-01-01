@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "id": "err.example-1",
+  "code": "EXAMPLE_TIMEOUT",
+  "category": "job",
+  "message": "Synthetic example error.",
+  "path": "$.timeout_s",
+  "retryable": true,
+  "occurred_at": "2027-01-01T00:00:00Z",
+  "job_id": "job.example-1"
+}

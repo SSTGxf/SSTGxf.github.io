@@ -1,0 +1,6 @@
+# Local only material. Never publish these.
+*.local.json
+profile/
+__pycache__/
+*.pyc
+build/

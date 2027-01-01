@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "id": "wl.example-compute",
+  "created_at": "2027-01-01T00:00:00Z",
+  "name": "Example compute workload",
+  "kind": "compute",
+  "version": "1.0.0",
+  "entrypoint": "workloads/example.py",
+  "parameters": {
+    "size": 1024
+  },
+  "deterministic": true,
+  "timeout_s": 600
+}

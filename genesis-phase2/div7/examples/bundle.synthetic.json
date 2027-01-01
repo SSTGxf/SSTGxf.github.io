@@ -1,0 +1,212 @@
+{
+  "hardware": [
+    {
+      "schema_version": "1.0.0",
+      "id": "hw.example-gpu",
+      "created_at": "2027-01-01T00:00:00Z",
+      "kind": "gpu",
+      "vendor": "Example Vendor",
+      "model": "Example GPU 1",
+      "architecture": "example-arch",
+      "memory_bytes": 8589934592,
+      "driver_version": "1.2.3",
+      "physical": true
+    }
+  ],
+  "workload": [
+    {
+      "schema_version": "1.0.0",
+      "id": "wl.example-compute",
+      "created_at": "2027-01-01T00:00:00Z",
+      "name": "Example compute workload",
+      "kind": "compute",
+      "version": "1.0.0",
+      "entrypoint": "workloads/example.py",
+      "parameters": {
+        "size": 1024
+      },
+      "deterministic": true,
+      "timeout_s": 600
+    }
+  ],
+  "benchmark": [
+    {
+      "schema_version": "1.0.0",
+      "id": "bm.example-throughput",
+      "created_at": "2027-01-01T00:00:00Z",
+      "name": "Example throughput",
+      "workload_id": "wl.example-compute",
+      "hardware_ids": [
+        "hw.example-gpu"
+      ],
+      "metrics": [
+        {
+          "name": "throughput",
+          "unit": "items/s",
+          "direction": "higher-better"
+        }
+      ],
+      "repetitions": 5,
+      "warmup_repetitions": 1,
+      "methodology": "Synthetic example only. Five timed repetitions after one warmup, raw samples retained."
+    }
+  ],
+  "artifact": [
+    {
+      "schema_version": "1.0.0",
+      "id": "art.example-log",
+      "created_at": "2027-01-01T00:00:00Z",
+      "kind": "log",
+      "locator": "artifacts/example-run.log",
+      "sha256": "091f50c95a15481d0fdf7ad661843ad8d4522c54722e76492e14e16248c4f2b2",
+      "size_bytes": 21,
+      "media_type": "text/plain",
+      "classification": "internal",
+      "provenance": "Synthetic example generated for schema testing. Not a real run."
+    }
+  ],
+  "benchmark-record": [
+    {
+      "schema_version": "1.0.0",
+      "id": "bmr.example-1",
+      "created_at": "2027-01-01T00:00:00Z",
+      "benchmark_id": "bm.example-throughput",
+      "candidate_id": "cand.example-1",
+      "hardware_ids": [
+        "hw.example-gpu"
+      ],
+      "source": "synthetic",
+      "started_at": "2027-01-01T00:01:00Z",
+      "finished_at": "2027-01-01T00:02:00Z",
+      "repetitions_completed": 5,
+      "samples": {
+        "throughput": [
+          100.0,
+          102.0,
+          101.0,
+          103.0,
+          102.0
+        ]
+      },
+      "summary": {
+        "throughput": {
+          "mean": 101.6,
+          "median": 102.0,
+          "min": 100.0,
+          "max": 103.0
+        }
+      },
+      "environment": {
+        "os": "example-os",
+        "driver_version": "1.2.3"
+      },
+      "artifact_id": "art.example-log",
+      "author": "example-author",
+      "asserted_classification": "physical-validated"
+    }
+  ],
+  "candidate": [
+    {
+      "schema_version": "1.0.0",
+      "id": "cand.example-1",
+      "created_at": "2027-01-01T00:00:00Z",
+      "project_id": "proj.example",
+      "summary": "Synthetic example candidate.",
+      "status": "screened",
+      "benchmark_record_id": "bmr.example-1"
+    }
+  ],
+  "job": [
+    {
+      "schema_version": "1.0.0",
+      "id": "job.example-1",
+      "created_at": "2027-01-01T00:00:00Z",
+      "kind": "benchmark",
+      "status": "succeeded",
+      "hardware_id": "hw.example-gpu",
+      "candidate_id": "cand.example-1",
+      "benchmark_id": "bm.example-throughput",
+      "attempt": 1,
+      "started_at": "2027-01-01T00:01:00Z",
+      "finished_at": "2027-01-01T00:02:00Z",
+      "artifact_ids": [
+        "art.example-log"
+      ]
+    }
+  ],
+  "error": [
+    {
+      "schema_version": "1.0.0",
+      "id": "err.example-1",
+      "code": "EXAMPLE_TIMEOUT",
+      "category": "job",
+      "message": "Synthetic example error.",
+      "path": "$.timeout_s",
+      "retryable": true,
+      "occurred_at": "2027-01-01T00:00:00Z",
+      "job_id": "job.example-1"
+    }
+  ],
+  "evidence-record": [
+    {
+      "schema_version": "1.0.0",
+      "id": "ev.example-1",
+      "created_at": "2027-01-01T00:00:00Z",
+      "project_id": "proj.example",
+      "kind": "log",
+      "source": "synthetic",
+      "captured_at": "2027-01-01T00:00:00Z",
+      "artifact_id": "art.example-log",
+      "hardware_id": "hw.example-gpu",
+      "description": "Synthetic example evidence. Not a real capture.",
+      "author": "example-author"
+    }
+  ],
+  "portfolio-project": [
+    {
+      "schema_version": "1.0.0",
+      "id": "proj.example",
+      "created_at": "2027-01-01T00:00:00Z",
+      "slug": "example-project",
+      "title": "Example Project",
+      "summary": "Synthetic example project for schema testing.",
+      "status": "in-progress",
+      "visibility": "internal",
+      "tags": [
+        "example"
+      ],
+      "evidence_ids": [
+        "ev.example-1"
+      ],
+      "benchmark_record_ids": [
+        "bmr.example-1"
+      ],
+      "claims": [
+        {
+          "text": "Example throughput was measured in a synthetic example.",
+          "evidence_ids": [
+            "ev.example-1"
+          ],
+          "benchmark_record_ids": [
+            "bmr.example-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "profile-draft": [
+    {
+      "schema_version": "1.0.0",
+      "id": "profile.local-draft",
+      "created_at": "2027-01-01T00:00:00Z",
+      "display_name": "Local Draft",
+      "headline": "Draft headline, not for publication",
+      "summary": "Local only profile draft with placeholder text. Replace locally, do not publish from this file.",
+      "project_ids": [
+        "proj.example"
+      ],
+      "visibility": "private-local",
+      "publishable": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ev.example-1",
+  "created_at": "2027-01-01T00:00:00Z",
+  "project_id": "proj.example",
+  "kind": "log",
+  "source": "synthetic",
+  "captured_at": "2027-01-01T00:00:00Z",
+  "artifact_id": "art.example-log",
+  "hardware_id": "hw.example-gpu",
+  "description": "Synthetic example evidence. Not a real capture.",
+  "author": "example-author"
+}

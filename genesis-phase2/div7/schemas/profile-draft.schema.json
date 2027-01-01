@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis-2027.invalid/div7/profile-draft.schema.json",
+  "title": "profile-draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+      },
+      "uniqueItems": true
+    },
+    "visibility": {
+      "const": "private-local"
+    },
+    "publishable": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "created_at",
+    "display_name",
+    "headline",
+    "summary",
+    "project_ids",
+    "visibility",
+    "publishable"
+  ]
+}
