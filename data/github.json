@@ -1,7 +1,186 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T21:56:22Z",
+  "generated_at": "2027-01-01T12:56:24Z",
   "repos": [
+    {
+      "name": "SSTGxf.github.io",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-20T14:51:01Z",
+      "pushed_at": "2027-01-01T06:33:50Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/53141490271",
+          "conclusion": "in_progress",
+          "date": "2027-01-01T12:55:55Z",
+          "sha": "d4f872d15cfe658d7aae9aaef8e7b5461092de0e"
+        },
+        {
+          "name": "pages build and deployment",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/53044617985",
+          "conclusion": "success",
+          "date": "2026-12-31T21:56:24Z",
+          "sha": "d4f872d15cfe658d7aae9aaef8e7b5461092de0e"
+        },
+        {
+          "name": "Refresh and deploy portfolio",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/53044554620",
+          "conclusion": "success",
+          "date": "2026-12-31T21:55:52Z",
+          "sha": "afee2275c2656f834d06d32b30d0c334f572ef77"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "IOSTaskMan",
+      "description": "A Task Manager for IOS 26+ ",
+      "html_url": "https://github.com/SSTGxf/IOSTaskMan",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:31Z",
+      "pushed_at": "2027-01-01T06:09:55Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Wireless backend tests",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49129051748",
+          "conclusion": "success",
+          "date": "2026-12-13T15:39:31Z",
+          "sha": "19329335bfbef21709e5bcb328a86027c78f54e9"
+        },
+        {
+          "name": "Wireless backend tests",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49128970919",
+          "conclusion": "success",
+          "date": "2026-12-13T15:38:43Z",
+          "sha": "390e1820c8e2aa90356cdb29ec5149b70a2d2d35"
+        },
+        {
+          "name": "Wireless backend tests",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49128749703",
+          "conclusion": "success",
+          "date": "2026-12-13T15:36:35Z",
+          "sha": "064253f204b362a56c7d8564edf90cd8691f0a45"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "SplatLauncher",
+      "description": "A Launcher For Splatoon 2/3. Must Obtain Your Own Files.",
+      "html_url": "https://github.com/SSTGxf/SplatLauncher",
+      "language": "Python",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:14Z",
+      "pushed_at": "2027-01-01T06:09:40Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "DX11-Shift-Engine",
+      "description": "Clean-room native Vulkan engine for Forza Horizon 1 (with added DX11 support)",
+      "html_url": "https://github.com/SSTGxf/DX11-Shift-Engine",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-08T20:08:41Z",
+      "pushed_at": "2027-01-01T06:09:26Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "ScarlettCompat",
+      "description": "a quick possible tester before recomp for giggles ",
+      "html_url": "https://github.com/SSTGxf/ScarlettCompat",
+      "language": "C++",
+      "stargazers_count": 11,
+      "forks_count": 2,
+      "updated_at": "2026-12-07T17:38:27Z",
+      "pushed_at": "2027-01-01T06:09:15Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "BioLLM",
+      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
+      "html_url": "https://github.com/SSTGxf/BioLLM",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-10T20:43:28Z",
+      "pushed_at": "2027-01-01T06:09:14Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Studio Unified RC1 build and validation",
+          "branch": "studio-unified-rc1",
+          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52374760910",
+          "conclusion": "success",
+          "date": "2026-12-28T20:03:10Z",
+          "sha": "6111c033a572751b6cc758c541e144867f8d9379"
+        },
+        {
+          "name": "Studio Unified RC1 build and validation",
+          "branch": "studio-unified-rc1",
+          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52373034362",
+          "conclusion": "success",
+          "date": "2026-12-28T19:53:11Z",
+          "sha": "0a9d0589fc62364ef65ef6a6a6324b3d1074beda"
+        },
+        {
+          "name": ".github/workflows/cortex-rc3.yml",
+          "branch": "studio-unified-rc1",
+          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52372988803",
+          "conclusion": "failure",
+          "date": "2026-12-28T19:52:55Z",
+          "sha": "61ef0ee0378831191ba7b582b05b1791555c8c9c"
+        }
+      ],
+      "latest_release": {
+        "name": "BioLLM V1.0 RC3 - Sinclair",
+        "tag": "v1.0.0-rc3",
+        "url": "https://github.com/SSTGxf/BioLLM/releases/tag/v1.0.0-rc3",
+        "date": "2026-12-27T09:55:53Z",
+        "prerelease": true
+      }
+    },
+    {
+      "name": "Viscera-",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Viscera-",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-29T15:26:04Z",
+      "pushed_at": "2027-01-01T06:09:12Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
     {
       "name": "Atlas",
       "description": null,
@@ -10,7 +189,380 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-31T21:50:14Z",
-      "pushed_at": "2026-12-31T21:50:14Z",
+      "pushed_at": "2027-01-01T06:09:06Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "AMD-Overhaul-Azimuth-",
+      "description": "Hello there. i am SSTG, i have a passion for games and tech and i noticed AMD was a bit out of touch for azimuth since ver 9.7 and i just havent got to making a github for this. well ENJOY !!!",
+      "html_url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-",
+      "language": null,
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-12-26T09:53:33Z",
+      "pushed_at": "2027-01-01T06:09:04Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": {
+        "name": "V2-AMD ",
+        "tag": "AMD",
+        "url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-/releases/tag/AMD",
+        "date": "2026-10-30T07:51:05Z",
+        "prerelease": false
+      }
+    },
+    {
+      "name": "BioCompute-RDNA",
+      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
+      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-30T05:51:36Z",
+      "pushed_at": "2027-01-01T06:09:02Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "BioCompute Vulkan CI",
+          "branch": "apex-v4.4-convergence",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/53098649188",
+          "conclusion": "success",
+          "date": "2027-01-01T06:09:05Z",
+          "sha": "932b2499f5a0f834eb12e0c3878878411eb6a7f3"
+        },
+        {
+          "name": "BioCompute Windows hardware-test package",
+          "branch": "apex-v4.4-convergence",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/53098649185",
+          "conclusion": "success",
+          "date": "2027-01-01T06:09:05Z",
+          "sha": "932b2499f5a0f834eb12e0c3878878411eb6a7f3"
+        },
+        {
+          "name": "BioCompute Control Center Windows",
+          "branch": "apex-v4.4-convergence",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/53098649158",
+          "conclusion": "success",
+          "date": "2027-01-01T06:09:05Z",
+          "sha": "932b2499f5a0f834eb12e0c3878878411eb6a7f3"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Pinyon-NFG",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Pinyon-NFG",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-12T03:33:51Z",
+      "pushed_at": "2027-01-01T06:06:38Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "Architect",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Architect",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-13T15:16:17Z",
+      "pushed_at": "2027-01-01T06:06:34Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": null
+    },
+    {
+      "name": "Zero",
+      "description": "Zen Execution and Runtime Optimization ",
+      "html_url": "https://github.com/SSTGxf/Zero",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-16T23:35:59Z",
+      "pushed_at": "2027-01-01T06:06:23Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Geometry RT experimental validation",
+          "branch": "geometry-rt-experimental",
+          "url": "https://github.com/SSTGxf/Zero/actions/runs/50414159707",
+          "conclusion": "success",
+          "date": "2026-12-18T23:56:03Z",
+          "sha": "85be9452f2e83757e4acb527b9f08622ebdd5b09"
+        },
+        {
+          "name": "Geometry RT experimental validation",
+          "branch": "geometry-rt-experimental",
+          "url": "https://github.com/SSTGxf/Zero/actions/runs/50413509735",
+          "conclusion": "success",
+          "date": "2026-12-18T23:50:58Z",
+          "sha": "cbdf7aa6a118893862f623dc671f349eba990e84"
+        },
+        {
+          "name": "Geometry RT experimental validation",
+          "branch": "geometry-rt-experimental",
+          "url": "https://github.com/SSTGxf/Zero/actions/runs/50412258656",
+          "conclusion": "success",
+          "date": "2026-12-18T23:41:30Z",
+          "sha": "63463cddf5185dd4e8f850e749fd1b54bdb09244"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Pinyon-FH1Reimagined-DX11-Backend",
+      "description": "This is a dx11 backend to optimize the living hell out of Pinyon shift and Fh1 Reimagined recomps. built off a gtx 570 so this is gonna be optimized to its fullest capacity,",
+      "html_url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend",
+      "language": "C++",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T17:38:20Z",
+      "pushed_at": "2027-01-01T06:06:08Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [],
+      "latest_release": {
+        "name": "Pinyon-Shift-9.5-Dx11.v1 ",
+        "tag": "Dx11",
+        "url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend/releases/tag/Dx11",
+        "date": "2026-11-20T05:29:56Z",
+        "prerelease": false
+      }
+    },
+    {
+      "name": "Catalyst",
+      "description": "Autonomous Software Optimization Engine ",
+      "html_url": "https://github.com/SSTGxf/Catalyst",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-13T19:01:24Z",
+      "pushed_at": "2027-01-01T06:06:00Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Catalyst CI",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/Catalyst/actions/runs/53098338984",
+          "conclusion": "success",
+          "date": "2027-01-01T06:06:02Z",
+          "sha": "2167edd05486def4d57962906f8368f5a24f3aa4"
+        },
+        {
+          "name": "Catalyst CI",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/Catalyst/actions/runs/53098180532",
+          "conclusion": "success",
+          "date": "2027-01-01T06:04:32Z",
+          "sha": "1074fe4d73bd236553039f171e4f2f6011fd400b"
+        },
+        {
+          "name": "Catalyst CI",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/Catalyst/actions/runs/53057989107",
+          "conclusion": "success",
+          "date": "2026-12-31T23:50:52Z",
+          "sha": "bb0bb76f5be9f9db4d6f9d96c65b4b47b88fa10e"
+        }
+      ],
+      "latest_release": {
+        "name": "Catalyst Mobile v0.1.0-alpha (8fa24ce)",
+        "tag": "android-v0.1.0-alpha-8fa24ce",
+        "url": "https://github.com/SSTGxf/Catalyst/releases/tag/android-v0.1.0-alpha-8fa24ce",
+        "date": "2026-12-14T16:09:33Z",
+        "prerelease": true
+      }
+    },
+    {
+      "name": "SplitFrame-",
+      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
+      "html_url": "https://github.com/SSTGxf/SplitFrame-",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-17T12:04:35Z",
+      "pushed_at": "2027-01-01T06:05:51Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Mirage Windows build",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51982967193",
+          "conclusion": "success",
+          "date": "2026-12-26T17:31:11Z",
+          "sha": "35a08fa9fc597f62e67ec3dbf52c60fe3d96b224"
+        },
+        {
+          "name": "ZERO Prey lighting",
+          "branch": "zero/rt-570",
+          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51372786289",
+          "conclusion": "success",
+          "date": "2026-12-23T15:45:54Z",
+          "sha": "898360bdc1f056f2dac42486a5744858d078dcf9"
+        },
+        {
+          "name": "ZERO Prey lighting",
+          "branch": "zero/rt-570",
+          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51372292530",
+          "conclusion": "failure",
+          "date": "2026-12-23T15:43:37Z",
+          "sha": "0ce7dfecffd7971b2ef8d10209a70140adfe1a62"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "GTX-570-Driver",
+      "description": "This is a whole new Driver for the Nvidia GTX570, Built from scratch, ",
+      "html_url": "https://github.com/SSTGxf/GTX-570-Driver",
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-12T08:13:35Z",
+      "pushed_at": "2027-01-01T06:05:43Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Ferrox WDDM diagnostic",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/53098309817",
+          "conclusion": "success",
+          "date": "2027-01-01T06:05:45Z",
+          "sha": "e0dbe4fa891f0fb352cd6f019a3cb27dbea3aaff"
+        },
+        {
+          "name": "Portable research tests",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/53098309786",
+          "conclusion": "success",
+          "date": "2027-01-01T06:05:45Z",
+          "sha": "e0dbe4fa891f0fb352cd6f019a3cb27dbea3aaff"
+        },
+        {
+          "name": "Ferrox WDDM diagnostic",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/53098239903",
+          "conclusion": "success",
+          "date": "2027-01-01T06:05:06Z",
+          "sha": "63da812d7480ba02068649d70ac95de95fa3601b"
+        }
+      ],
+      "latest_release": {
+        "name": "Ferrox Panel v0.5.8-RC.2",
+        "tag": "v0.5.8-RC.2",
+        "url": "https://github.com/SSTGxf/GTX-570-Driver/releases/tag/v0.5.8-RC.2",
+        "date": "2026-12-16T11:13:09Z",
+        "prerelease": true
+      }
+    },
+    {
+      "name": "Skate-2-DX11-Backend-",
+      "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
+      "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-28T07:06:10Z",
+      "pushed_at": "2027-01-01T06:05:16Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52873264920",
+          "conclusion": "success",
+          "date": "2026-12-31T00:46:55Z",
+          "sha": "7db83ef9f3fce0c05cb25bc85b9febbd311f0e19"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52870235698",
+          "conclusion": "cancelled",
+          "date": "2026-12-31T00:25:37Z",
+          "sha": "2630742f33cb17855ee4224135f2fc6973b8bbf3"
+        },
+        {
+          "name": "GPU runtime",
+          "branch": "main",
+          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52798722199",
+          "conclusion": "success",
+          "date": "2026-12-30T17:06:48Z",
+          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
+        }
+      ],
+      "latest_release": null
+    },
+    {
+      "name": "Trinity-Network",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/Trinity-Network",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-26T17:38:35Z",
+      "pushed_at": "2027-01-01T06:04:53Z",
+      "default_branch": "main",
+      "visibility": "public",
+      "recent_runs": [
+        {
+          "name": "Trinity validation",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/Trinity-Network/actions/runs/53098220024",
+          "conclusion": "success",
+          "date": "2027-01-01T06:04:55Z",
+          "sha": "01d24fa8781ca6901ca4b69ac517daee3e1c95e7"
+        },
+        {
+          "name": "Trinity validation",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/Trinity-Network/actions/runs/53098174007",
+          "conclusion": "success",
+          "date": "2027-01-01T06:04:28Z",
+          "sha": "dc0a692cc3eddd94c8c9b4dd1e0ff22683904e46"
+        },
+        {
+          "name": "Trinity validation",
+          "branch": "genesis-2027",
+          "url": "https://github.com/SSTGxf/Trinity-Network/actions/runs/53045385503",
+          "conclusion": "success",
+          "date": "2026-12-31T22:02:44Z",
+          "sha": "6a7798cebf6ca963385e292bd1bead2492bf3d2e"
+        }
+      ],
+      "latest_release": {
+        "name": "Trinity Network v0.2.1 preview",
+        "tag": "v0.2.1",
+        "url": "https://github.com/SSTGxf/Trinity-Network/releases/tag/v0.2.1",
+        "date": "2026-12-26T18:17:22Z",
+        "prerelease": true
+      }
+    },
+    {
+      "name": "SSTGxf",
+      "description": null,
+      "html_url": "https://github.com/SSTGxf/SSTGxf",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-09T06:29:07Z",
+      "pushed_at": "2027-01-01T06:00:06Z",
       "default_branch": "main",
       "visibility": "public",
       "recent_runs": [],
@@ -56,123 +608,6 @@
       "latest_release": null
     },
     {
-      "name": "SSTGxf.github.io",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf.github.io",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-20T14:51:01Z",
-      "pushed_at": "2026-12-31T12:28:34Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/53044554620",
-          "conclusion": "in_progress",
-          "date": "2026-12-31T21:55:52Z",
-          "sha": "afee2275c2656f834d06d32b30d0c334f572ef77"
-        },
-        {
-          "name": "pages build and deployment",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52964675582",
-          "conclusion": "success",
-          "date": "2026-12-31T12:28:35Z",
-          "sha": "afee2275c2656f834d06d32b30d0c334f572ef77"
-        },
-        {
-          "name": "Refresh and deploy portfolio",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SSTGxf.github.io/actions/runs/52964596138",
-          "conclusion": "success",
-          "date": "2026-12-31T12:28:01Z",
-          "sha": "1efdf8ad51f55fe123ef7d3d4b4815499abcf4b3"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "Skate-2-DX11-Backend-",
-      "description": "Community Windows PC port of Skate 2, built with ReXGlue. Controller support, adjustable rendering quality, and unlocked FPS. Original game files required.",
-      "html_url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-",
-      "language": "C",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-28T07:06:10Z",
-      "pushed_at": "2026-12-31T00:46:53Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52873264920",
-          "conclusion": "success",
-          "date": "2026-12-31T00:46:55Z",
-          "sha": "7db83ef9f3fce0c05cb25bc85b9febbd311f0e19"
-        },
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52870235698",
-          "conclusion": "cancelled",
-          "date": "2026-12-31T00:25:37Z",
-          "sha": "2630742f33cb17855ee4224135f2fc6973b8bbf3"
-        },
-        {
-          "name": "GPU runtime",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Skate-2-DX11-Backend-/actions/runs/52798722199",
-          "conclusion": "success",
-          "date": "2026-12-30T17:06:48Z",
-          "sha": "44d149b40fe1b952416367e539289c0b5954198e"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "BioCompute-RDNA",
-      "description": "Hardware specific Vulkan compute backend for AI training and inference on AMD RDNA 1, targeting the RX 5700 XT. BioLLM native AMD acceleration research.",
-      "html_url": "https://github.com/SSTGxf/BioCompute-RDNA",
-      "language": "Python",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-12-30T05:51:36Z",
-      "pushed_at": "2026-12-30T18:07:49Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Runner scheduling diagnostic",
-          "branch": "ci-runner-diagnostic-20261230",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52809559313",
-          "conclusion": "success",
-          "date": "2026-12-30T18:07:51Z",
-          "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
-        },
-        {
-          "name": "BioCompute Vulkan CI",
-          "branch": "ci-runner-diagnostic-20261230",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52809559168",
-          "conclusion": "success",
-          "date": "2026-12-30T18:07:51Z",
-          "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
-        },
-        {
-          "name": "BioCompute Windows hardware-test package",
-          "branch": "ci-runner-diagnostic-20261230",
-          "url": "https://github.com/SSTGxf/BioCompute-RDNA/actions/runs/52809559156",
-          "conclusion": "success",
-          "date": "2026-12-30T18:07:51Z",
-          "sha": "a05944e903985c7ec135bbd87935f60c9012d636"
-        }
-      ],
-      "latest_release": null
-    },
-    {
       "name": "Skate-2-Discord-Rich-Presence",
       "description": null,
       "html_url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence",
@@ -201,124 +636,6 @@
           "sha": "b807be9ca7159cfdbb3dabeec53aa113d497000b"
         }
       ],
-      "latest_release": null
-    },
-    {
-      "name": "Viscera-",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/Viscera-",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-29T15:26:04Z",
-      "pushed_at": "2026-12-29T15:27:01Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": null
-    },
-    {
-      "name": "BioLLM",
-      "description": "BioLLM — Independently developed biological intelligence for education, longevity research and predictive biological simulation.",
-      "html_url": "https://github.com/SSTGxf/BioLLM",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-10T20:43:28Z",
-      "pushed_at": "2026-12-28T20:03:07Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Studio Unified RC1 build and validation",
-          "branch": "studio-unified-rc1",
-          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52374760910",
-          "conclusion": "success",
-          "date": "2026-12-28T20:03:10Z",
-          "sha": "6111c033a572751b6cc758c541e144867f8d9379"
-        },
-        {
-          "name": "Studio Unified RC1 build and validation",
-          "branch": "studio-unified-rc1",
-          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52373034362",
-          "conclusion": "success",
-          "date": "2026-12-28T19:53:11Z",
-          "sha": "0a9d0589fc62364ef65ef6a6a6324b3d1074beda"
-        },
-        {
-          "name": ".github/workflows/cortex-rc3.yml",
-          "branch": "studio-unified-rc1",
-          "url": "https://github.com/SSTGxf/BioLLM/actions/runs/52372988803",
-          "conclusion": "failure",
-          "date": "2026-12-28T19:52:55Z",
-          "sha": "61ef0ee0378831191ba7b582b05b1791555c8c9c"
-        }
-      ],
-      "latest_release": {
-        "name": "BioLLM V1.0 RC3 - Sinclair",
-        "tag": "v1.0.0-rc3",
-        "url": "https://github.com/SSTGxf/BioLLM/releases/tag/v1.0.0-rc3",
-        "date": "2026-12-27T09:55:53Z",
-        "prerelease": true
-      }
-    },
-    {
-      "name": "Trinity-Network",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/Trinity-Network",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-26T17:38:35Z",
-      "pushed_at": "2026-12-26T18:17:20Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Build Windows agent",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Trinity-Network/actions/runs/51988335984",
-          "conclusion": "success",
-          "date": "2026-12-26T18:15:33Z",
-          "sha": "72cb83bd01f52724673b2b2afa2416217a3432a9"
-        },
-        {
-          "name": "Trinity validation",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Trinity-Network/actions/runs/51988335978",
-          "conclusion": "success",
-          "date": "2026-12-26T18:15:33Z",
-          "sha": "72cb83bd01f52724673b2b2afa2416217a3432a9"
-        },
-        {
-          "name": "Build Windows agent",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Trinity-Network/actions/runs/51986261563",
-          "conclusion": "success",
-          "date": "2026-12-26T17:58:49Z",
-          "sha": "7e77c1b57b709d5900a8c2f5d4abf7a32897a725"
-        }
-      ],
-      "latest_release": {
-        "name": "Trinity Network v0.2.1 preview",
-        "tag": "v0.2.1",
-        "url": "https://github.com/SSTGxf/Trinity-Network/releases/tag/v0.2.1",
-        "date": "2026-12-26T18:17:22Z",
-        "prerelease": true
-      }
-    },
-    {
-      "name": "SSTGxf",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/SSTGxf",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-09T06:29:07Z",
-      "pushed_at": "2026-12-26T17:33:30Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
       "latest_release": null
     },
     {
@@ -351,326 +668,23 @@
         }
       ],
       "latest_release": null
-    },
-    {
-      "name": "Zero",
-      "description": "Zen Execution and Runtime Optimization ",
-      "html_url": "https://github.com/SSTGxf/Zero",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-16T23:35:59Z",
-      "pushed_at": "2026-12-26T17:31:14Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Geometry RT experimental validation",
-          "branch": "geometry-rt-experimental",
-          "url": "https://github.com/SSTGxf/Zero/actions/runs/50414159707",
-          "conclusion": "success",
-          "date": "2026-12-18T23:56:03Z",
-          "sha": "85be9452f2e83757e4acb527b9f08622ebdd5b09"
-        },
-        {
-          "name": "Geometry RT experimental validation",
-          "branch": "geometry-rt-experimental",
-          "url": "https://github.com/SSTGxf/Zero/actions/runs/50413509735",
-          "conclusion": "success",
-          "date": "2026-12-18T23:50:58Z",
-          "sha": "cbdf7aa6a118893862f623dc671f349eba990e84"
-        },
-        {
-          "name": "Geometry RT experimental validation",
-          "branch": "geometry-rt-experimental",
-          "url": "https://github.com/SSTGxf/Zero/actions/runs/50412258656",
-          "conclusion": "success",
-          "date": "2026-12-18T23:41:30Z",
-          "sha": "63463cddf5185dd4e8f850e749fd1b54bdb09244"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "SplitFrame-",
-      "description": "External asymmetric dual-GPU frame generation runtime (RX 5700 XT + GTX 570 Fermi) with D3D11 compute shaders and PresentMon ETW verification.",
-      "html_url": "https://github.com/SSTGxf/SplitFrame-",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-17T12:04:35Z",
-      "pushed_at": "2026-12-26T17:31:09Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Mirage Windows build",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51982967193",
-          "conclusion": "success",
-          "date": "2026-12-26T17:31:11Z",
-          "sha": "35a08fa9fc597f62e67ec3dbf52c60fe3d96b224"
-        },
-        {
-          "name": "ZERO Prey lighting",
-          "branch": "zero/rt-570",
-          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51372786289",
-          "conclusion": "success",
-          "date": "2026-12-23T15:45:54Z",
-          "sha": "898360bdc1f056f2dac42486a5744858d078dcf9"
-        },
-        {
-          "name": "ZERO Prey lighting",
-          "branch": "zero/rt-570",
-          "url": "https://github.com/SSTGxf/SplitFrame-/actions/runs/51372292530",
-          "conclusion": "failure",
-          "date": "2026-12-23T15:43:37Z",
-          "sha": "0ce7dfecffd7971b2ef8d10209a70140adfe1a62"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "Catalyst",
-      "description": "Autonomous Software Optimization Engine ",
-      "html_url": "https://github.com/SSTGxf/Catalyst",
-      "language": "Python",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-12-13T19:01:24Z",
-      "pushed_at": "2026-12-26T17:31:07Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Catalyst CI",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Catalyst/actions/runs/51982963738",
-          "conclusion": "success",
-          "date": "2026-12-26T17:31:09Z",
-          "sha": "6d42aa0abcbf6564591650d1e3f8ea452113a6cf"
-        },
-        {
-          "name": "Catalyst Studio Windows EXE",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/Catalyst/actions/runs/51982963661",
-          "conclusion": "success",
-          "date": "2026-12-26T17:31:09Z",
-          "sha": "6d42aa0abcbf6564591650d1e3f8ea452113a6cf"
-        },
-        {
-          "name": "Catalyst CI",
-          "branch": "autonomous-mode",
-          "url": "https://github.com/SSTGxf/Catalyst/actions/runs/51477029870",
-          "conclusion": "success",
-          "date": "2026-12-24T00:52:13Z",
-          "sha": "523c152dc026ae7933c61b046a91cb75e84b578c"
-        }
-      ],
-      "latest_release": {
-        "name": "Catalyst Mobile v0.1.0-alpha (8fa24ce)",
-        "tag": "android-v0.1.0-alpha-8fa24ce",
-        "url": "https://github.com/SSTGxf/Catalyst/releases/tag/android-v0.1.0-alpha-8fa24ce",
-        "date": "2026-12-14T16:09:33Z",
-        "prerelease": true
-      }
-    },
-    {
-      "name": "Architect",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/Architect",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-13T15:16:17Z",
-      "pushed_at": "2026-12-26T17:31:05Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": null
-    },
-    {
-      "name": "Pinyon-NFG",
-      "description": null,
-      "html_url": "https://github.com/SSTGxf/Pinyon-NFG",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-12T03:33:51Z",
-      "pushed_at": "2026-12-26T17:31:02Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": null
-    },
-    {
-      "name": "GTX-570-Driver",
-      "description": "This is a whole new Driver for the Nvidia GTX570, Built from scratch, ",
-      "html_url": "https://github.com/SSTGxf/GTX-570-Driver",
-      "language": "C",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-12T08:13:35Z",
-      "pushed_at": "2026-12-26T17:30:59Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Ferrox WDDM diagnostic",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/51982946101",
-          "conclusion": "success",
-          "date": "2026-12-26T17:31:01Z",
-          "sha": "656b10ff40b06a47b050911eb8c151a5f4858c8a"
-        },
-        {
-          "name": "Portable research tests",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/51982946004",
-          "conclusion": "success",
-          "date": "2026-12-26T17:31:01Z",
-          "sha": "656b10ff40b06a47b050911eb8c151a5f4858c8a"
-        },
-        {
-          "name": "Ferrox WDDM diagnostic",
-          "branch": "ferrox-0.6.0-alpha",
-          "url": "https://github.com/SSTGxf/GTX-570-Driver/actions/runs/51696855773",
-          "conclusion": "success",
-          "date": "2026-12-25T00:49:37Z",
-          "sha": "31dfe57b09f27912140a21c3f5baeb3752687865"
-        }
-      ],
-      "latest_release": {
-        "name": "Ferrox Panel v0.5.8-RC.2",
-        "tag": "v0.5.8-RC.2",
-        "url": "https://github.com/SSTGxf/GTX-570-Driver/releases/tag/v0.5.8-RC.2",
-        "date": "2026-12-16T11:13:09Z",
-        "prerelease": true
-      }
-    },
-    {
-      "name": "DX11-Shift-Engine",
-      "description": "Clean-room native Vulkan engine for Forza Horizon 1 (with added DX11 support)",
-      "html_url": "https://github.com/SSTGxf/DX11-Shift-Engine",
-      "language": "C++",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-08T20:08:41Z",
-      "pushed_at": "2026-12-26T17:30:56Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": null
-    },
-    {
-      "name": "ScarlettCompat",
-      "description": "a quick possible tester before recomp for giggles ",
-      "html_url": "https://github.com/SSTGxf/ScarlettCompat",
-      "language": "C++",
-      "stargazers_count": 11,
-      "forks_count": 2,
-      "updated_at": "2026-12-07T17:38:27Z",
-      "pushed_at": "2026-12-26T17:30:55Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": null
-    },
-    {
-      "name": "IOSTaskMan",
-      "description": "A Task Manager for IOS 26+ ",
-      "html_url": "https://github.com/SSTGxf/IOSTaskMan",
-      "language": "Python",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-12-07T17:38:31Z",
-      "pushed_at": "2026-12-26T17:30:53Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [
-        {
-          "name": "Wireless backend tests",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49129051748",
-          "conclusion": "success",
-          "date": "2026-12-13T15:39:31Z",
-          "sha": "19329335bfbef21709e5bcb328a86027c78f54e9"
-        },
-        {
-          "name": "Wireless backend tests",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49128970919",
-          "conclusion": "success",
-          "date": "2026-12-13T15:38:43Z",
-          "sha": "390e1820c8e2aa90356cdb29ec5149b70a2d2d35"
-        },
-        {
-          "name": "Wireless backend tests",
-          "branch": "main",
-          "url": "https://github.com/SSTGxf/IOSTaskMan/actions/runs/49128749703",
-          "conclusion": "success",
-          "date": "2026-12-13T15:36:35Z",
-          "sha": "064253f204b362a56c7d8564edf90cd8691f0a45"
-        }
-      ],
-      "latest_release": null
-    },
-    {
-      "name": "Pinyon-FH1Reimagined-DX11-Backend",
-      "description": "This is a dx11 backend to optimize the living hell out of Pinyon shift and Fh1 Reimagined recomps. built off a gtx 570 so this is gonna be optimized to its fullest capacity,",
-      "html_url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend",
-      "language": "C++",
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "updated_at": "2026-12-07T17:38:20Z",
-      "pushed_at": "2026-12-26T17:30:51Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": {
-        "name": "Pinyon-Shift-9.5-Dx11.v1 ",
-        "tag": "Dx11",
-        "url": "https://github.com/SSTGxf/Pinyon-FH1Reimagined-DX11-Backend/releases/tag/Dx11",
-        "date": "2026-11-20T05:29:56Z",
-        "prerelease": false
-      }
-    },
-    {
-      "name": "SplatLauncher",
-      "description": "A Launcher For Splatoon 2/3. Must Obtain Your Own Files.",
-      "html_url": "https://github.com/SSTGxf/SplatLauncher",
-      "language": "Python",
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "updated_at": "2026-12-07T17:38:14Z",
-      "pushed_at": "2026-12-26T17:30:49Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": null
-    },
-    {
-      "name": "AMD-Overhaul-Azimuth-",
-      "description": "Hello there. i am SSTG, i have a passion for games and tech and i noticed AMD was a bit out of touch for azimuth since ver 9.7 and i just havent got to making a github for this. well ENJOY !!!",
-      "html_url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-",
-      "language": null,
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "updated_at": "2026-12-26T09:53:33Z",
-      "pushed_at": "2026-12-26T17:30:47Z",
-      "default_branch": "main",
-      "visibility": "public",
-      "recent_runs": [],
-      "latest_release": {
-        "name": "V2-AMD ",
-        "tag": "AMD",
-        "url": "https://github.com/SSTGxf/AMD-Overhaul-Azimuth-/releases/tag/AMD",
-        "date": "2026-10-30T07:51:05Z",
-        "prerelease": false
-      }
     }
   ],
   "activity": [
+    {
+      "repo": "SSTGxf",
+      "sha": "2c120d1",
+      "url": "https://github.com/SSTGxf/SSTGxf/commit/2c120d1ff90222ee9188074fb9c4dcd91a78d6c6",
+      "date": "2027-01-01T06:00:06Z",
+      "message": "first commit of 2027"
+    },
+    {
+      "repo": "Atlas",
+      "sha": "de3001c",
+      "url": "https://github.com/SSTGxf/Atlas/commit/de3001c662c2f37d5c1fd12c12ff9bddf72176cc",
+      "date": "2026-12-31T21:57:04Z",
+      "message": "Initial commit"
+    },
     {
       "repo": "Skate-2-DX11-Backend-",
       "sha": "7db83ef",
@@ -712,20 +726,6 @@
       "url": "https://github.com/SSTGxf/BioCompute-RDNA/commit/8f46e7a6babd971159f0e976f88d0afae6e58503",
       "date": "2026-12-28T09:41:30Z",
       "message": "Refresh README for Phoenix and physical Apex 4.1 RDNA2 validation"
-    },
-    {
-      "repo": "Trinity-Network",
-      "sha": "72cb83b",
-      "url": "https://github.com/SSTGxf/Trinity-Network/commit/72cb83bd01f52724673b2b2afa2416217a3432a9",
-      "date": "2026-12-26T18:15:29Z",
-      "message": "Trinity 0.2.1: private LAN observations, multi-GPU reporting and pinned route failover"
-    },
-    {
-      "repo": "SSTGxf",
-      "sha": "a8aebb1",
-      "url": "https://github.com/SSTGxf/SSTGxf/commit/a8aebb13a3edfd07743b79f3d768b1fd2ee26aa4",
-      "date": "2026-12-26T17:33:30Z",
-      "message": "Describe all 18 public repositories in the profile project tables"
     }
   ]
 }
