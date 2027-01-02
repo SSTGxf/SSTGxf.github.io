@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_date": "2026-12-29 (UTC)",
+  "review_date": "2027-01-02 (UTC)",
   "projects": {
     "BioCompute-RDNA": {
       "title": "BioCompute / Apex / Fermi",
@@ -300,7 +300,8 @@
         "Python orchestration, Git revision isolation, CMake/CTest and standalone executable discovery, CPU profiling, GPU counters, instrumented Vulkan kernel objectives and PresentMon frame-time objectives.",
         "Candidate mutation domains include guarded compiler/IPO settings, C/C++ and Python marked sites, Clang-verified unsigned power-of-two transforms, shader options with explicit GPU objectives · adaptive, random and exhaustive search.",
         "Multi-objective Pareto ranking, deterministic manifests, persistent opt-in SQLite history, baseline drift guards, independent confirmation, checkpoint recovery, Studio and mobile alpha.",
-        "v0.9.9.2 generates unique per-project descriptors and immutable experiment plans without overwriting committed configuration · use actual resolved benchmark executable and fixed arguments."
+        "v0.9.9.2 generates unique per-project descriptors and immutable experiment plans without overwriting committed configuration · use actual resolved benchmark executable and fixed arguments.",
+        "Opt-in differential numerical, image, memory and repeated-workload regression gates reject incorrect candidates before timing; does not prove program equivalence."
       ],
       "metrics": [
         [
@@ -342,6 +343,10 @@
         {
           "label": "Application benchmarking",
           "url": "https://github.com/SSTGxf/Catalyst/blob/main/docs/application-benchmark.md"
+        },
+        {
+          "label": "Current README and validation design",
+          "url": "https://github.com/SSTGxf/Catalyst/blob/main/README.md"
         }
       ]
     },
@@ -1147,9 +1152,9 @@
           "Historical profile commit, includes portfolio entries."
         ],
         [
-          "19",
-          "Current public repository inventory",
-          "Current snapshot includes profile and website."
+          "23",
+          "Public repository inventory at review",
+          "Includes profile and portfolio; metadata changes independently."
         ]
       ],
       "validation": [
@@ -1171,7 +1176,7 @@
     "SSTGxf.github.io": {
       "title": "SSTGxf Engineering Lab · Portfolio",
       "category": "Lab infrastructure",
-      "version": "Technical portfolio v2",
+      "version": "Technical portfolio · QA & engineering evidence",
       "stage": "Published site",
       "summary": "Static GitHub Pages portfolio spanning GPU engineering, biological intelligence, distributed compute and developer tools, with an evidence-led technical catalog.",
       "architecture": [
@@ -1182,7 +1187,8 @@
       ],
       "features": [
         "Responsive dark dashboard, searchable repository profiles, technical architecture, version/evidence metrics, and public GitHub CI/release/source links · no client authentication required.",
-        "Scheduled repository metadata refresh uses public-only filtering, local offline rendering fallback and regression checks. Curated test evidence is updated separately and labeled by scope."
+        "Scheduled repository metadata refresh uses public-only filtering, local offline rendering fallback and regression checks. Curated test evidence is updated separately and labeled by scope.",
+        "Recruiter-facing evidence summary for QA, hardware validation and development tooling, linked to technical dossiers."
       ],
       "metrics": [
         [
@@ -1213,6 +1219,171 @@
         {
           "label": "Pages workflow",
           "url": "https://github.com/SSTGxf/SSTGxf.github.io/blob/main/.github/workflows/pages.yml"
+        }
+      ]
+    },
+    "Project-Session": {
+      "title": "Project Session · Network integration research",
+      "category": "Developer tools",
+      "version": "C++20 transport prototype",
+      "stage": "Local test prototype",
+      "summary": "A private multiplayer transport research project with independent UDP loopback tests and runtime diagnostics.",
+      "architecture": [
+        "Synthetic position input",
+        "Versioned UDP packets",
+        "Room and sequence checks",
+        "Loopback / timeout tests"
+      ],
+      "features": [
+        "C++20 library, CMake and CTest; fixed 36-byte protocol with room, sender and sequence identifiers.",
+        "Tests exercise bidirectional movement, invalid coordinates, identity/room mismatches, third-peer exclusion, leave and timeout.",
+        "Static ReXGlue API audit and separate Windows relay and runtime diagnostic instructions."
+      ],
+      "metrics": [
+        [
+          "9 words",
+          "UDP packet structure",
+          "Nine big-endian 32-bit words."
+        ],
+        [
+          "5 seconds",
+          "Peer inactivity timeout",
+          "Documented protocol policy."
+        ]
+      ],
+      "validation": [
+        "README documents the real-socket loopback test procedure and separate runtime diagnostic tests; no new test was executed for this portfolio update."
+      ],
+      "limitations": "No playable multiplayer, game hooks, authenticated transport or internet relay established. Use only loopback or isolated trusted test LAN.",
+      "next": "Validate game-side callbacks and independent physical peers before making gameplay claims.",
+      "sources": [
+        {
+          "label": "Source and loopback instructions",
+          "url": "https://github.com/SSTGxf/Project-Session/blob/main/README.md"
+        },
+        {
+          "label": "Windows relay test",
+          "url": "https://github.com/SSTGxf/Project-Session/blob/main/SERVER.md"
+        },
+        {
+          "label": "Runtime diagnostics",
+          "url": "https://github.com/SSTGxf/Project-Session/blob/main/runtime/TEST.md"
+        }
+      ]
+    },
+    "Skate-2-Discord-Rich-Presence": {
+      "title": "Discord presence · ReXGlue companion",
+      "category": "Developer tools",
+      "version": "1.0.0-rc1",
+      "stage": "Development candidate",
+      "summary": "Windows C++ companion that detects a local game process and reports verified renderer labels using Discord IPC.",
+      "architecture": [
+        "Process detection",
+        "Bounded log parser",
+        "Local Discord RPC",
+        "Reconnect / cleanup"
+      ],
+      "features": [
+        "Checks for executable and runtime together; accepts only the documented startup renderer announcement.",
+        "Synthetic tests for state and renderer classification; separate --probe, --log and --check diagnostics.",
+        "Optional native publisher API for future confirmed callbacks."
+      ],
+      "metrics": [
+        [
+          "2 seconds",
+          "Detection cadence",
+          "Process polling interval."
+        ],
+        [
+          "128 KiB",
+          "Bounded log read",
+          "First 30 seconds of startup."
+        ],
+        [
+          "5 seconds",
+          "Coalesced updates",
+          "Avoids publishing excessive status changes."
+        ]
+      ],
+      "validation": [
+        "README documents the CMake/CTest and diagnostic commands. Public activity records a live DX11 profile verification and remaining acceptance tests."
+      ],
+      "limitations": "Native game-state callbacks and complete multi-GPU hardware acceptance are not established; IPC acknowledgement does not prove remote profile visibility.",
+      "next": "Verify renderer detection on both backends, reconnect, game restart and cleanup; compare overhead in matched sessions.",
+      "sources": [
+        {
+          "label": "Source and test instructions",
+          "url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence/blob/main/README.md"
+        },
+        {
+          "label": "DX11 verification commit",
+          "url": "https://github.com/SSTGxf/Skate-2-Discord-Rich-Presence/commit/3ad449242f3dd1b1dfdf33df52a9dadad9bcdafa"
+        }
+      ]
+    },
+    "Viscera-": {
+      "title": "Viscera · Character simulation architecture",
+      "category": "Lab infrastructure",
+      "version": "Pre-alpha planning",
+      "stage": "Planned",
+      "summary": "Experimental character-state simulation architecture with deterministic test and profiling plans.",
+      "architecture": [
+        "Timing / state",
+        "Simulation modules",
+        "Animation interfaces",
+        "Future validation"
+      ],
+      "features": [
+        "Repository documents design, roadmap, intended simulation modules and configurable effects."
+      ],
+      "metrics": [
+        [
+          "No playable build",
+          "Current status",
+          "Architecture and scope only."
+        ]
+      ],
+      "validation": [
+        "Public README explicitly marks the source skeleton as pre-alpha; no runtime validation claimed."
+      ],
+      "limitations": "No validated physiology model, playable build, integrated AI dependency or selected open-source license.",
+      "next": "Establish reproducible build and deterministic prototype tests.",
+      "sources": [
+        {
+          "label": "Project scope",
+          "url": "https://github.com/SSTGxf/Viscera-/blob/main/README.md"
+        }
+      ]
+    },
+    "Atlas": {
+      "title": "Atlas",
+      "category": "Lab infrastructure",
+      "version": "Public placeholder",
+      "stage": "Planned",
+      "summary": "Repository reserved for future engineering work; no public implementation or benchmark is documented.",
+      "architecture": [
+        "Repository",
+        "Future specification"
+      ],
+      "features": [
+        "Public default branch contains an empty README only at review."
+      ],
+      "metrics": [
+        [
+          "No public tests",
+          "Evidence status",
+          "No implementation established by the public repo."
+        ]
+      ],
+      "validation": [
+        "Repository root reviewed."
+      ],
+      "limitations": "No public working release or results.",
+      "next": "Publish implementation and reproducible test evidence before promoting.",
+      "sources": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/SSTGxf/Atlas"
         }
       ]
     }
