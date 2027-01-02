@@ -1,5 +1,6 @@
 """Offline regression checks for the committed public portfolio snapshot."""
 import json
+import re
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -19,6 +20,31 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("75.96 FPS", self.source)
         self.assertIn("8,399 tokens/s", self.source)
         self.assertNotIn("Loading GitHub data", self.source)
+
+    def test_flagship_first_and_archive_hidden(self):
+        from refresh_snapshot import FLAGSHIPS
+        cards = re.findall(r'<article class="card catalog-card"[^>]+>', self.source)
+        visible = [c for c in cards if not c.endswith(" hidden>")]
+        expected = [n for n in FLAGSHIPS if any(r["name"] == n for r in self.data["repos"])]
+        self.assertEqual(len(visible), len(expected))
+        self.assertEqual([re.search(r'id="project-([^"]+)"', c).group(1) for c in visible],
+                         [n.lower() for n in expected])
+        for name in ("atlas", "architect", "viscera-"):
+            self.assertTrue(any(f'id="project-{name}"' in c and 'data-planned="true"' in c and c.endswith(" hidden>") for c in cards))
+        self.assertIn('data-tier-filter="flagship" aria-pressed="true"', self.source)
+        self.assertNotIn('id="featured"', self.source)
+
+    def test_recruiter_hero_and_rdna1_evidence(self):
+        hero = self.source.split('<section id="career-evidence"')[0]
+        self.assertIn("Download Resume (PDF)", hero)
+        self.assertIn("Seeking junior roles:", hero)
+        self.assertIn("893.82 GFLOPS", hero)
+        self.assertNotIn("Public repositories</p>", hero)
+        self.assertIn("12,997.1 tok/s", self.source)
+        self.assertIn("44.836%", self.source)
+        self.assertIn("step 838", self.source)
+        self.assertIn("<strong>Kernel &amp; compute:</strong>", self.source)
+        self.assertTrue((INDEX.parent / "Seth_St_George_CV.pdf").read_bytes().startswith(b"%PDF"))
 
     def test_public_filter_and_escape(self):
         public = dict(self.data["repos"][0], name="test", private=False, owner={"login":"SSTGxf"}, visibility="public", default_branch="main", html_url="https://github.com/SSTGxf/test")

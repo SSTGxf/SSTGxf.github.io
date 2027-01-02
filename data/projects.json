@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_date": "2027-01-02 (UTC)",
+  "review_date": "2027-01-02",
   "projects": {
     "BioCompute-RDNA": {
       "title": "BioCompute / Apex / Fermi",
@@ -15,12 +15,37 @@
         "Loss, checkpoints & profiling"
       ],
       "features": [
-        "C++/Vulkan native transformer training: causal attention, LayerNorm, GELU, dropout, tied embeddings, GPU gradients and AdamW · Python tooling for tokenization, orchestration and Control Center.",
-        "Apex Phoenix V4.2 adds N10/N21/N22 architecture dispatch, V5 packed FP16 GEMM, measured kernel selection, graph replay, GPU-resident loss scaling, bounded streaming Checkpoint Engine V3 and hardware probes.",
-        "DX11 Fermi draft PR #3: DXGI explicit physical adapter, FL 11_0/cs_5_0, F0–F8 GEMM implementations plus F9 selection, 1024 MiB configurable budget, pooled SRV/UAV buffers, staging/offload, TDR row chunking, device-loss recovery, portable Vulkan loader and CPU reference.",
-        "Catalyst tuner selects correctness-gated configurations · Trinity bridge submits fixed-argv approved jobs. Specialized Apex executables are still separate within the runtime · unified DX11 currently implements GEMM and fused epilogues."
+        "Kernel & compute: C++/Vulkan native transformer training: causal attention, LayerNorm, GELU, dropout, tied embeddings, GPU gradients and AdamW · Python tooling for tokenization, orchestration and Control Center.",
+        "Architecture & memory: Apex Phoenix V4.2 adds N10/N21/N22 architecture dispatch, V5 packed FP16 GEMM, measured kernel selection, graph replay, GPU-resident loss scaling, bounded streaming Checkpoint Engine V3 and hardware probes.",
+        "Legacy GPU backend: DX11 Fermi draft PR #3: DXGI explicit physical adapter, FL 11_0/cs_5_0, F0–F8 GEMM implementations plus F9 selection, 1024 MiB configurable budget, pooled SRV/UAV buffers, staging/offload, TDR row chunking, device-loss recovery, portable Vulkan loader and CPU reference.",
+        "Optimization & orchestration: Catalyst tuner selects correctness-gated configurations · Trinity bridge submits fixed-argv approved jobs. Specialized Apex executables are still separate within the runtime · unified DX11 currently implements GEMM and fused epilogues."
       ],
       "metrics": [
+        [
+          "12,997.1 tok/s",
+          "RX 5700 XT candidate57 FP32",
+          "500-step confirmation; 12,988.6 E2E tok/s, +3.78% vs five-run baseline mean."
+        ],
+        [
+          "44.836%",
+          "Reported attention-inclusive MFU",
+          "336,345,600 useful FLOPs/token divided by nominal 9.75 TFLOPS FP32 peak; 6N convention 43.5256%. Not hardware utilization."
+        ],
+        [
+          "12,523.16 tok/s",
+          "RX 5700 XT five-run baseline mean",
+          "43.20% reported MFU; same campaign."
+        ],
+        [
+          "12,848.7 tok/s",
+          "RX 5700 XT candidate57 200-step",
+          "44.324% reported MFU."
+        ],
+        [
+          "6,048.2 GFLOPS",
+          "Candidate57 GEMM microbenchmark",
+          "8000 × 640 × 1024, layout 1; not model FLOPS."
+        ],
         [
           "24,340 tok/s",
           "RX 6950 XT solo",
@@ -83,15 +108,20 @@
         ]
       ],
       "validation": [
+        "RDNA1 Momentum V2.2: candidate57 500-step FP32 confirmation completed on RX 5700 XT; six profile shapes accepted, zero rejected. 1,000-step endurance stopped at step 838; cause not established. Locked 1144 mV, not stock-attested.",
         "2026-12-28: Apex V4.1 54,419,200 parameters, B8/T128/D640, 10 layers and 10 heads, stock RDNA2. Both independent 1,000-step runs passed documented numerical/recovery gates. Raw logs linked below.",
         "Phoenix V4.2: software Vulkan functional tests and RGA offline compiler pass · all 23 V5 and retained kernels compile for documented targets. Physical V4.2 Radeon testing pending.",
         "Fermi PR #3 reports offline regression and all 819 standard configurations executed in lavapipe · Windows WARP and HLSL cs_5_0 compile tests, launcher smoke and packaging passed. Patch cfcea1a adds host-event timing fallback, above-peak rejection and fixes out-of-bounds loads.",
         "Physical GTX 570: repository documents adapter selection, CPU-reference validation and memory tests passing on driver 388.13. Later operator screenshots show benchmark exit 1, irregular-shape errors, device-lost event, and near-1 TFLOPS reported medians. 30-minute correct sustained performance remains unqualified.",
         "Telemetry CSV (operator supplied, Dec 28 local): 4,294 samples / 872.0 s · 0.202 s median cadence. 291 samples at 999.8 MHz (~59.1 s sampled total), 43 at ≥90% load (~8.74 s) · longest contiguous peak-clock interval 11.98 s. Final 459.27 s at 405 MHz, median 78% core load. This corroborates the reported P3 lockout behavior, but actual P-state ID was not logged. Temperature range 30–38 °C is specific to this capture · power/VRM sensors invalid or uncalibrated."
       ],
-      "limitations": "Fermi v0.1 is still a draft · complete correct transformer training is Vulkan-only. No certified GTX 570 throughput or 30-minute stability result · the CSV does not establish power draw or GPU timing. Synthetic training tokens/s does not establish biological accuracy. Physical V4.2 Radeon results are not yet documented. True synchronized multi-GPU training is not established.",
-      "next": "Validate the corrected DX11 package at stock clocks using CPU parity, host-event timings, full shape suite and 30-minute stress · then measure clock scaling and real training support. Qualify Phoenix on RDNA1/2 and implement shared-model distribution.",
+      "limitations": "Fermi v0.1 is still a draft · complete correct transformer training is Vulkan-only. No certified GTX 570 throughput or 30-minute stability result · the CSV does not establish power draw or GPU timing. Synthetic training tokens/s does not establish biological accuracy. Physical V4.2 Radeon results are not yet documented. True synchronized multi-GPU training is not established. Candidate57 evidence is preserved on the Apex 4.4 convergence preview; candidate57 SPIR-V is not included there, and endurance and release qualification remain incomplete.",
+      "next": "Validate the corrected DX11 package at stock clocks using CPU parity, host-event timings, full shape suite and 30-minute stress · then measure clock scaling and real training support. Qualify Phoenix on RDNA1/2 and implement shared-model distribution. Reproduce candidate57 and complete endurance before qualifying the integration.",
       "sources": [
+        {
+          "label": "RDNA1 candidate57 physical campaign report",
+          "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/932b2499f5a0f834eb12e0c3878878411eb6a7f3/evidence/momentum-v22/FINAL-REPORT.md"
+        },
         {
           "label": "Apex 4.1 physical report",
           "url": "https://github.com/SSTGxf/BioCompute-RDNA/blob/main/docs/RDNA2-VALIDATION-20261228.md"
@@ -147,10 +177,10 @@
         "Evaluation / checkpoint / inference"
       ],
       "features": [
-        "Sinclair native benchmark: decoder transformer, 54,419,200 parameters, 10 layers, 10 heads, width 640, sequence 128, 8,000 BPE vocabulary · 147M is a larger experimental profile.",
-        "Yamanaka: amino-acid sequence transformer (25-token vocabulary), tool-assisted biological hypothesis research · Yamanaka State v0.2.3 is a separate observational research engine with donor/cohort audit, batch confounding checks, matched baselines and sensitivity analysis.",
-        "Unified RC1 Windows Studio consolidates Cortex training, portable runtime, model selection/import/export, safe checkpoint resume, separate training/validation loss charts, local Sinclair inference and Yamanaka tabs. Starts on 54M v31-fp32 · 147M uses cortex-fp32.",
-        "Dataset and evaluation pipelines use train-only tokenization, held-out metrics, leakage-controlled evaluation, heuristic baselines and reproducible configurations."
+        "Sinclair model: Sinclair native benchmark: decoder transformer, 54,419,200 parameters, 10 layers, 10 heads, width 640, sequence 128, 8,000 BPE vocabulary · 147M is a larger experimental profile.",
+        "Yamanaka research: Yamanaka: amino-acid sequence transformer (25-token vocabulary), tool-assisted biological hypothesis research · Yamanaka State v0.2.3 is a separate observational research engine with donor/cohort audit, batch confounding checks, matched baselines and sensitivity analysis.",
+        "Studio & checkpoints: Unified RC1 Windows Studio consolidates Cortex training, portable runtime, model selection/import/export, safe checkpoint resume, separate training/validation loss charts, local Sinclair inference and Yamanaka tabs. Starts on 54M v31-fp32 · 147M uses cortex-fp32.",
+        "Evaluation: Dataset and evaluation pipelines use train-only tokenization, held-out metrics, leakage-controlled evaluation, heuristic baselines and reproducible configurations."
       ],
       "metrics": [
         [
@@ -232,10 +262,10 @@
         "Local & remote worker processes"
       ],
       "features": [
-        "Python 3.10+ dependency-light runtime, authenticated worker and operator roles, heartbeat, cancellation, restart recovery, dashboard, SHA-256 verified artifact staging in 256 KiB chunks.",
-        "One-use 10-minute pairing invitations, persistent paired identities, passive private-LAN neighbor observations, multi-adapter discovery, explicit route failover · fixed relay forwards TLS without terminating it.",
-        "Intended topology: Ryzen 7 3800X / RX 5700 XT host · i7-7700HQ / GTX 1060 gateway · i7-4790 / GTX 570 legacy node. GPUs can move between machines for experiments.",
-        "MCP adapter exposes node/telemetry/job/result tools. Fixed local approval profiles govern custom execution · DX11 Fermi branch provides remote benchmark bridge."
+        "Runtime & artifacts: Python 3.10+ dependency-light runtime, authenticated worker and operator roles, heartbeat, cancellation, restart recovery, dashboard, SHA-256 verified artifact staging in 256 KiB chunks.",
+        "Pairing & networking: One-use 10-minute pairing invitations, persistent paired identities, passive private-LAN neighbor observations, multi-adapter discovery, explicit route failover · fixed relay forwards TLS without terminating it.",
+        "Hardware topology: Intended topology: Ryzen 7 3800X / RX 5700 XT host · i7-7700HQ / GTX 1060 gateway · i7-4790 / GTX 570 legacy node. GPUs can move between machines for experiments.",
+        "Tooling & approvals: MCP adapter exposes node/telemetry/job/result tools. Fixed local approval profiles govern custom execution · DX11 Fermi branch provides remote benchmark bridge."
       ],
       "metrics": [
         [
@@ -297,11 +327,11 @@
         "Independent confirmation / reviewable patch"
       ],
       "features": [
-        "Python orchestration, Git revision isolation, CMake/CTest and standalone executable discovery, CPU profiling, GPU counters, instrumented Vulkan kernel objectives and PresentMon frame-time objectives.",
-        "Candidate mutation domains include guarded compiler/IPO settings, C/C++ and Python marked sites, Clang-verified unsigned power-of-two transforms, shader options with explicit GPU objectives · adaptive, random and exhaustive search.",
-        "Multi-objective Pareto ranking, deterministic manifests, persistent opt-in SQLite history, baseline drift guards, independent confirmation, checkpoint recovery, Studio and mobile alpha.",
-        "v0.9.9.2 generates unique per-project descriptors and immutable experiment plans without overwriting committed configuration · use actual resolved benchmark executable and fixed arguments.",
-        "Opt-in differential numerical, image, memory and repeated-workload regression gates reject incorrect candidates before timing; does not prove program equivalence."
+        "Orchestration & profiling: Python orchestration, Git revision isolation, CMake/CTest and standalone executable discovery, CPU profiling, GPU counters, instrumented Vulkan kernel objectives and PresentMon frame-time objectives.",
+        "Candidate generation: Candidate mutation domains include guarded compiler/IPO settings, C/C++ and Python marked sites, Clang-verified unsigned power-of-two transforms, shader options with explicit GPU objectives · adaptive, random and exhaustive search.",
+        "Ranking & recovery: Multi-objective Pareto ranking, deterministic manifests, persistent opt-in SQLite history, baseline drift guards, independent confirmation, checkpoint recovery, Studio and mobile alpha.",
+        "Experiment isolation: v0.9.9.2 generates unique per-project descriptors and immutable experiment plans without overwriting committed configuration · use actual resolved benchmark executable and fixed arguments.",
+        "Correctness gates: Opt-in differential numerical, image, memory and repeated-workload regression gates reject incorrect candidates before timing; does not prove program equivalence."
       ],
       "metrics": [
         [
@@ -363,10 +393,10 @@
         "Future UMD / compiler / submission"
       ],
       "features": [
-        "GF110 PCI identity, ROM fingerprints, read-only clock/power/VRAM partition evidence, HPD/DDC candidate, engine-enable observation · WDDM diagnostic intentionally refuses operational StartDevice.",
-        "FerroxSetup and Panel support local packaging, explicit device binding, original driver export and signing diagnostics · no automatic boot-security or trust changes.",
-        "v0.6.0-alpha separate FerroxDisplay.sys uses a confirmed VBIOS-initialized 32-bit linear framebuffer with one source/output/mode and CPU dirty-pixel copies, no GPU register programming or acceleration.",
-        "Long-term kernel display, memory, scheduling, interrupts and submission plus user-mode Direct3D/Vulkan/compiler research · advertise only validated capabilities."
+        "Hardware diagnostics: GF110 PCI identity, ROM fingerprints, read-only clock/power/VRAM partition evidence, HPD/DDC candidate, engine-enable observation · WDDM diagnostic intentionally refuses operational StartDevice.",
+        "Installer & signing: FerroxSetup and Panel support local packaging, explicit device binding, original driver export and signing diagnostics · no automatic boot-security or trust changes.",
+        "Framebuffer candidate: v0.6.0-alpha separate FerroxDisplay.sys uses a confirmed VBIOS-initialized 32-bit linear framebuffer with one source/output/mode and CPU dirty-pixel copies, no GPU register programming or acceleration.",
+        "Driver roadmap: Long-term kernel display, memory, scheduling, interrupts and submission plus user-mode Direct3D/Vulkan/compiler research · advertise only validated capabilities."
       ],
       "metrics": [
         [
@@ -429,9 +459,9 @@
         "FP64 parity / offscreen throughput"
       ],
       "features": [
-        "Assembly 6×16 FP32 register blocking with 12 YMM accumulators, panel packing, K-blocked reductions, pinned workers, prefetch, spin or barrier dispatch and plan revalidation.",
-        "DirectCompute FL 11_0 Fermi and Radeon test paths · standalone CPU ray tracer with procedural courtyard, SAH/BVH-style traversal, reflections and shadows · grouped traversal shader advances lanes to leaves.",
-        "CPU scheduler checks matrix output against FP64. Paired benchmarks alternate order · GPU results use same uploaded buffers and verify hashes after samples."
+        "CPU SIMD & scheduling: Assembly 6×16 FP32 register blocking with 12 YMM accumulators, panel packing, K-blocked reductions, pinned workers, prefetch, spin or barrier dispatch and plan revalidation.",
+        "GPU rendering: DirectCompute FL 11_0 Fermi and Radeon test paths · standalone CPU ray tracer with procedural courtyard, SAH/BVH-style traversal, reflections and shadows · grouped traversal shader advances lanes to leaves.",
+        "Validation: CPU scheduler checks matrix output against FP64. Paired benchmarks alternate order · GPU results use same uploaded buffers and verify hashes after samples."
       ],
       "metrics": [
         [
@@ -505,9 +535,9 @@
         "Present + ETW verification"
       ],
       "features": [
-        "C++ native Mirage + C# .NET 8 Studio / WebView2, independent source and FG devices, adaptive 360–1080p transfer, reusable CPU buffers, dynamic texture uploads, private output UAVs.",
-        "Temporal block-based estimation with 2×/3× ceiling and auto refresh-aware scheduling, distinct capture deduplication, real-frame priority, deadline expiration, queue rebasing and recovery.",
-        "DXGI flip/legacy paths, synchronized native presentation, production and retirement events, watchdog, CSV telemetry and checksum-pinned PresentMon 2.6.1."
+        "Capture & memory: C++ native Mirage + C# .NET 8 Studio / WebView2, independent source and FG devices, adaptive 360–1080p transfer, reusable CPU buffers, dynamic texture uploads, private output UAVs.",
+        "Interpolation & scheduling: Temporal block-based estimation with 2×/3× ceiling and auto refresh-aware scheduling, distinct capture deduplication, real-frame priority, deadline expiration, queue rebasing and recovery.",
+        "Presentation & telemetry: DXGI flip/legacy paths, synchronized native presentation, production and retirement events, watchdog, CSV telemetry and checksum-pinned PresentMon 2.6.1."
       ],
       "metrics": [
         [
@@ -565,8 +595,8 @@
         "GPU and frame telemetry"
       ],
       "features": [
-        "Adapter selection for older cards, shader and render-target/EDRAM translations, stencil handling, transfer reduction, explicit runtime profiling, build/launcher diagnostics and original upstream DX12 fallback.",
-        "Latest successful GPU runtime CI fixes debug-layer reporting · documented physical sessions distinguish whole-session average, gameplay (3500+ draws) and 1% low."
+        "Graphics backend: Adapter selection for older cards, shader and render-target/EDRAM translations, stencil handling, transfer reduction, explicit runtime profiling, build/launcher diagnostics and original upstream DX12 fallback.",
+        "Validation & telemetry: Latest successful GPU runtime CI fixes debug-layer reporting · documented physical sessions distinguish whole-session average, gameplay (3500+ draws) and 1% low."
       ],
       "metrics": [
         [

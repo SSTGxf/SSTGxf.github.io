@@ -171,17 +171,30 @@ def source_url(url):
     return esc(url)
 
 
+FLAGSHIPS = ("BioCompute-RDNA", "Catalyst", "Skate-2-DX11-Backend-", "Zero", "Trinity-Network", "SplitFrame-", "GTX-570-Driver", "BioLLM")
+
+
+def render_feature(value):
+    label, sep, detail = value.partition(": ")
+    if sep and len(label) <= 40:
+        return f'<li><strong>{esc(label)}:</strong> {esc(detail)}</li>'
+    return f'<li>{esc(value)}</li>'
+
+
 def render_profile(repo, p, review_date):
     name = repo["name"]
     lang = repo.get("language") or "Repository"
     summary = p["summary"]
     category = p["category"]
     stage = p["stage"]
+    tier = "flagship" if name in FLAGSHIPS else "archive"
+    visibility = "" if tier == "flagship" else " hidden"
+    planned = str(stage == "Planned").lower()
     search = " ".join([name, lang, json.dumps(p, ensure_ascii=False)]).lower()
     stats = "".join(f'<div class="stat-tile"><strong>{esc(v)}</strong><span>{esc(label)}</span></div>' for v,label,_ in p["metrics"][:2])
     metrics = "".join(f'<tr><td>{esc(v)}</td><td><strong>{esc(label)}</strong><br>{esc(scope)}</td></tr>' for v,label,scope in p["metrics"])
     architecture = "".join(f'<div class="node">{esc(x)}</div>' for x in p["architecture"])
-    features = "".join(f'<li>{esc(x)}</li>' for x in p["features"])
+    features = "".join(render_feature(x) for x in p["features"])
     validation = "".join(f'<li>{esc(x)}</li>' for x in p["validation"])
     links = "".join(f'<a href="{source_url(x["url"])}">{esc(x["label"])} ↗</a>' for x in p["sources"])
     release = repo.get("latest_release")
@@ -194,7 +207,7 @@ def render_profile(repo, p, review_date):
         runs.append(f'<li><span><a href="{valid_url(run["url"])}">{esc(run["name"])} ↗</a><br><span class="status">{esc(run["branch"])} · {esc(run["date"][:10])} UTC</span></span><span class="run-outcome {state}">{esc(outcome.upper())}</span></li>')
     runs_html = '<ul class="run-list">' + "".join(runs) + '</ul>' if runs else '<p class="small">No public workflow runs in the snapshot.</p>'
     return (
-        f'<article class="card catalog-card" id="project-{esc(name.lower())}" style="--accent:#6aa8ff" data-category="{esc(category)}" data-search="{esc(search)}">'
+        f'<article class="card catalog-card" id="project-{esc(name.lower())}" style="--accent:#6aa8ff" data-category="{esc(category)}" data-tier="{tier}" data-planned="{planned}" data-search="{esc(search)}"{visibility}>'
         f'<div class="dossier-top"><div><div class="eyebrow">{esc(category)} · {esc(lang)}</div><h3>{esc(p["title"])}</h3></div><span class="evidence-chip {evidence_class(stage)}">{esc(stage)}</span></div>'
         f'<div class="dossier-version">{esc(p["version"])}</div><p class="summary">{esc(summary)}</p><div class="dossier-stats">{stats}</div>'
         f'<details><summary>Technical architecture, tests &amp; evidence</summary>'
@@ -235,7 +248,7 @@ def render(source: str, data: dict) -> str:
     profiles = profile_data()
     review_date = json.loads(PROFILES.read_text(encoding="utf-8"))["review_date"]
     cards = []
-    for repo in repos:
+    for repo in sorted(repos, key=lambda r: FLAGSHIPS.index(r["name"]) if r["name"] in FLAGSHIPS else len(FLAGSHIPS)):
         p = profiles.get(repo["name"]) or fallback_profile(repo)
         cards.append(render_profile(repo, p, review_date))
     source = replace_marker(source, "catalog", "\n" + "\n".join(cards) + "\n")
